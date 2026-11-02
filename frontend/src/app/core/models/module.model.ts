@@ -13,3 +13,4 @@ export interface ModuleItem {
   status: 'active' | 'trial' | 'suspended' | 'inactive' | 'unsubscribed';
   expires_at?: string;
 }
+

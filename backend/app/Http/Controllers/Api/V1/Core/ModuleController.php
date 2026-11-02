@@ -87,3 +87,4 @@ class ModuleController extends Controller
         ]);
     }
 }
+

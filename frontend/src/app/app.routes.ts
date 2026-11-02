@@ -4,6 +4,7 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { BranchesComponent } from './features/branches/branches.component';
 import { ModulesComponent } from './features/modules/modules.component';
+import { CustomersComponent } from './features/crm/customers/customers.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -17,6 +18,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'branches', component: BranchesComponent },
       { path: 'modules', component: ModulesComponent },
+      { path: 'crm/customers', component: CustomersComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

@@ -47,3 +47,4 @@ class TenantModule extends Model
         return true;
     }
 }
+

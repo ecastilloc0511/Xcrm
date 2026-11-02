@@ -55,3 +55,4 @@ export class ModuleService {
     return mod?.is_active ?? false;
   }
 }
+
