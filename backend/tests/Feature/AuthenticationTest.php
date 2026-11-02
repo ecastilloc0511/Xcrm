@@ -101,3 +101,4 @@ class AuthenticationTest extends TestCase
             ->assertJsonPath('data.current_tenant.slug', 'mi-empresa');
     }
 }
+

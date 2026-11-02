@@ -161,3 +161,4 @@ class TenantIsolationTest extends TestCase
             ->assertJsonValidationErrors(['code']);
     }
 }
+

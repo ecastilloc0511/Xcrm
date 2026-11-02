@@ -71,3 +71,4 @@ class Tenant extends Model
         return $this->hasMany(AuditLog::class, 'tenant_id');
     }
 }
+

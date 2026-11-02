@@ -31,3 +31,4 @@ class CreateBranchRequest extends FormRequest
         ];
     }
 }
+

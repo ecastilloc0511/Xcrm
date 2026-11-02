@@ -30,3 +30,4 @@ class TenantController extends Controller
         ]);
     }
 }
+

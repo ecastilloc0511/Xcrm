@@ -2,24 +2,76 @@
 
 namespace Database\Seeders;
 
+use App\Core\Models\Branch;
+use App\Core\Models\Role;
+use App\Core\Models\Tenant;
+use App\Core\Models\TenantUser;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 1. Semillado de permisos y roles del sistema
+        $this->call([
+            PermissionSeeder::class,
+            RoleSeeder::class,
         ]);
+
+        // 2. Crear Tenant Demo inicial
+        $tenant = Tenant::updateOrCreate(
+            ['slug' => 'demo'],
+            [
+                'commercial_name' => 'XPERTS CRM Demo',
+                'legal_name' => 'XPERTS Developers Guatemala S.A.',
+                'tax_id' => '10293847-5',
+                'status' => 'active',
+                'currency' => 'GTQ',
+                'timezone' => 'America/Guatemala',
+                'settings' => [
+                    'theme' => 'corporate',
+                    'allow_cross_branch_view' => false,
+                ],
+                'trial_ends_at' => now()->addMonths(6),
+            ]
+        );
+
+        // 3. Crear Sucursal Central
+        $branch = Branch::updateOrCreate(
+            ['tenant_id' => $tenant->id, 'code' => 'SUC-01'],
+            [
+                'name' => 'Oficina Central Zona 10',
+                'address' => 'Diagonal 6 10-01 Zona 10, Ciudad de Guatemala',
+                'phone' => '+502 2200-1100',
+                'is_main' => true,
+                'status' => 'active',
+            ]
+        );
+
+        // 4. Crear Usuario Administrador de Prueba
+        $adminUser = User::updateOrCreate(
+            ['email' => 'admin@xpertscrm.com'],
+            [
+                'name' => 'Administrador XPERTS',
+                'password' => Hash::make('Password123!'),
+                'email_verified_at' => now(),
+            ]
+        );
+
+        // 5. Vincular Usuario al Tenant con Rol Admin
+        $membership = TenantUser::updateOrCreate(
+            ['tenant_id' => $tenant->id, 'user_id' => $adminUser->id],
+            [
+                'branch_id' => $branch->id,
+                'status' => 'active',
+            ]
+        );
+
+        $adminRole = Role::where('slug', 'admin')->whereNull('tenant_id')->first();
+        if ($adminRole) {
+            $membership->roles()->syncWithoutDetaching([$adminRole->id]);
+        }
     }
 }

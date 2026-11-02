@@ -29,3 +29,4 @@ class Permission extends Model
         );
     }
 }
+

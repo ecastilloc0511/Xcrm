@@ -53,3 +53,4 @@ class TenantUser extends Model
         return false;
     }
 }
+

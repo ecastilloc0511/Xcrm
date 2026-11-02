@@ -56,3 +56,4 @@ class EnsureTenantAccess
         return $next($request);
     }
 }
+
