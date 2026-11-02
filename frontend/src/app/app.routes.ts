@@ -3,6 +3,7 @@ import { LoginComponent } from './features/auth/login/login.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { BranchesComponent } from './features/branches/branches.component';
+import { ModulesComponent } from './features/modules/modules.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -15,6 +16,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'branches', component: BranchesComponent },
+      { path: 'modules', component: ModulesComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

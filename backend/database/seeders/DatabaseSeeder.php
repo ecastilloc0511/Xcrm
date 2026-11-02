@@ -14,10 +14,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Semillado de permisos y roles del sistema
+        // 1. Semillado de permisos, roles y catálogo de módulos
         $this->call([
             PermissionSeeder::class,
             RoleSeeder::class,
+            ModuleCatalogSeeder::class,
         ]);
 
         // 2. Crear Tenant Demo inicial
@@ -72,6 +73,13 @@ class DatabaseSeeder extends Seeder
         $adminRole = Role::where('slug', 'admin')->whereNull('tenant_id')->first();
         if ($adminRole) {
             $membership->roles()->syncWithoutDetaching([$adminRole->id]);
+        }
+
+        // 6. Activar Módulos del Starter Plan para el Tenant Demo
+        $moduleManager = new \App\Core\Services\ModuleManager();
+        $starterModules = ['CRM_CLIENTS', 'CRM_LEADS', 'CRM_PIPELINES', 'CRM_OPPORTUNITIES', 'CRM_ACTIVITIES'];
+        foreach ($starterModules as $modCode) {
+            $moduleManager->activateModule($tenant, $modCode);
         }
     }
 }

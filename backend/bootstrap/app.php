@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Middleware\CheckModuleActive;
 use App\Core\Middleware\EnsureTenantAccess;
 use App\Core\Middleware\TenantResolutionMiddleware;
 use Illuminate\Foundation\Application;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToGroup('api', TenantResolutionMiddleware::class);
         $middleware->alias([
             'tenant.member' => EnsureTenantAccess::class,
+            'module.active' => CheckModuleActive::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

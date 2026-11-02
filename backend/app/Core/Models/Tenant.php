@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -70,5 +71,55 @@ class Tenant extends Model
     {
         return $this->hasMany(AuditLog::class, 'tenant_id');
     }
-}
 
+    public function tenantModules(): HasMany
+    {
+        return $this->hasMany(TenantModule::class, 'tenant_id');
+    }
+
+    public function modules(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Module::class,
+            'tenant_modules',
+            'tenant_id',
+            'module_id'
+        )->withPivot(['status', 'activated_at', 'expires_at', 'settings']);
+    }
+
+    public function hasActiveModule(string $moduleCode): bool
+    {
+        // Core is always available
+        if ($moduleCode === 'CORE') {
+            return true;
+        }
+
+        $tenantModule = $this->tenantModules()
+            ->whereHas('module', fn ($q) => $q->where('code', $moduleCode))
+            ->first();
+
+        return $tenantModule?->isActive() ?? false;
+    }
+
+    public function activeModuleCodes(): array
+    {
+        $codes = $this->tenantModules()
+            ->whereIn('status', ['active', 'trial'])
+            ->where(function ($q) {
+                $q->whereNull('expires_at')
+                  ->orWhere('expires_at', '>', now());
+            })
+            ->with('module')
+            ->get()
+            ->pluck('module.code')
+            ->filter()
+            ->values()
+            ->toArray();
+
+        if (!in_array('CORE', $codes)) {
+            $codes[] = 'CORE';
+        }
+
+        return $codes;
+    }
+}

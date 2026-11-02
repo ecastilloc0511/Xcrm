@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Core\BranchController;
+use App\Http\Controllers\Api\V1\Core\ModuleController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,16 @@ Route::prefix('v1')->group(function () {
             Route::get('/tenants/current', [TenantController::class, 'current']);
             Route::get('/branches', [BranchController::class, 'index']);
             Route::post('/branches', [BranchController::class, 'store']);
+
+            // Catálogo y gestión de módulos
+            Route::get('/modules', [ModuleController::class, 'index']);
+            Route::post('/modules/{code}/activate', [ModuleController::class, 'activate']);
+            Route::post('/modules/{code}/deactivate', [ModuleController::class, 'deactivate']);
+
+            // Endpoint de demostración protegido por licencia de módulo
+            Route::middleware('module.active:CRM_QUOTES')->group(function () {
+                Route::get('/crm/quotes-preview', [ModuleController::class, 'sampleProtectedResource']);
+            });
         });
     });
 });
