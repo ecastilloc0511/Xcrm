@@ -34,3 +34,4 @@ ALTER TABLE customers ADD CONSTRAINT uq_customers_code UNIQUE (code);
 3. Las eliminaciones de columnas se efectúan en dos fases:
    - Fase 1: Ignorar la columna en la capa de modelos (código).
    - Fase 2: Ejecutar la migración de eliminación una vez verificado que ningún pod/worker activo la requiere.
+

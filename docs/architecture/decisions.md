@@ -42,3 +42,4 @@ Este documento registra formalmente las decisiones arquitectónicas clave del pr
   - Los roles y permisos se evalúan estrictamente dentro del contexto del tenant activo seleccionado (`tenant_user_roles`).
 - **Consecuencias**:
   - Seguridad granular sin mezcla de privilegios entre empresas.
+

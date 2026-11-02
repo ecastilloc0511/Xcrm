@@ -30,3 +30,4 @@ ng lint                       # ESLint
 ng test --watch=false         # Pruebas unitarias de componentes
 npx playwright test           # Pruebas E2E
 ```
+

@@ -93,3 +93,4 @@ class TenantScope implements Scope
 - **Caché**: Todas las claves se almacenan con el namespace `cache:tenant_{tenant_id}:{key}`.
 - **Storage**: Archivos protegidos bajo rutas `storage/tenants/{tenant_id}/uploads/{hash}.{ext}`.
 - **Colas / Jobs**: Todo trabajo encolado implementa una interfaz `TenantAwareJob` que serializa el `tenant_id` y lo restaura al inicio de `handle()`.
+

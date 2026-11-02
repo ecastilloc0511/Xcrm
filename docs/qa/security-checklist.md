@@ -25,3 +25,4 @@
 ### 4. Sanitización y Auditoría
 - [ ] ¿Las operaciones sensibles quedan registradas en `audit_logs` con `tenant_id` y `user_id`?
 - [ ] ¿Los logs del sistema están limpios de contraseñas, tokens y datos personales confidenciales?
+

@@ -3,6 +3,13 @@
 .env.backup
 .env.production
 .env.local
+backend/.env
+backend/.env.backup
+backend/.env.production
+
+# Database
+backend/database/*.sqlite
+backend/database/*.sqlite-journal
 
 # Backend
 backend/vendor/
@@ -36,3 +43,4 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+

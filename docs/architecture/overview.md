@@ -84,3 +84,4 @@ graph TD
 2. **Application Layer (Aplicación)**: Casos de uso, servicios de aplicación, DTOs y manejadores de comandos/consultas.
 3. **Infrastructure Layer (Infraestructura)**: Modelos Eloquent, repositorios, adaptadores externos y drivers de almacenamiento.
 4. **Presentation Layer (Presentación / API)**: Controladores API REST v1, Form Requests de validación y API Resources serializadores.
+

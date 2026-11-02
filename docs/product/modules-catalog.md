@@ -25,3 +25,4 @@
 | **`FEL_GT`** | Facturación Electrónica en Línea (SAT Guatemala) | Fiscal | Pro |
 | **`WHATSAPP`** | Integración y Notificaciones vía WhatsApp API | Comunicaciones | Pro |
 | **`AI_AGENT`** | Asistente de IA para Ventas y Resúmenes | Inteligencia Artificial| Enterprise |
+

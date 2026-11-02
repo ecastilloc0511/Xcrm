@@ -32,3 +32,4 @@ timeline
 - [ ] Middleware `TenantResolutionMiddleware` y contexto `TenantContext`.
 - [ ] Autenticación vía API con Laravel Sanctum (`/api/v1/auth/login`, `/me`).
 - [ ] Pruebas automatizadas de aislamiento multi-tenant con Pest/PHPUnit.
+

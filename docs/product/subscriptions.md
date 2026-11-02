@@ -32,3 +32,4 @@ stateDiagram-v2
 ### Reglas de Estado:
 - **`PastDue` (Período de Gracia)**: La empresa mantiene acceso de lectura/escritura normal mientras se reintenta el cobro automático.
 - **`Suspended`**: Acceso bloqueado a operaciones de escritura. Se permite exportación de datos durante 30 días antes del congelamiento definitivo.
+

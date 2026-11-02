@@ -78,3 +78,4 @@ El proyecto cuenta con las siguientes skills globales y especializadas para guia
 - `api-contracts`: Estandarización de endpoints REST, DTOs y esquemas OpenAPI.
 - `security-audit`: Controles de seguridad OWASP Top 10 y auditoría de permisos.
 - `documentation-standards`: Guía de documentación técnica, ADRs y diagramas.
+

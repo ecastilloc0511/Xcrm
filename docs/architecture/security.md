@@ -45,3 +45,4 @@ graph TD
 | **A07: Identification & Auth Failures** | Rate limiting en `/auth/login` (5 intentos/min), bloqueo temporal por fuerza bruta, revocación instantánea. |
 | **A08: Software and Data Integrity** | Validación estricta de extensiones y MIME real en subida de archivos; almacenamiento en S3 con nombres hasheados. |
 | **A09: Security Logging & Monitoring** | Registro centralizado en `audit_logs` con `[tenant_id, user_id, action, resource, ip, timestamp]`. |
+
