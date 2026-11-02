@@ -81,5 +81,31 @@ class DatabaseSeeder extends Seeder
         foreach ($starterModules as $modCode) {
             $moduleManager->activateModule($tenant, $modCode);
         }
+
+        // 7. Crear Embudo de Ventas por Defecto para el Tenant Demo
+        $pipeline = \App\Modules\Crm\Models\Pipeline::updateOrCreate(
+            ['tenant_id' => $tenant->id, 'code' => 'PIPE-GEN'],
+            [
+                'name' => 'Embudo General de Ventas',
+                'is_default' => true,
+                'status' => 'active',
+            ]
+        );
+
+        $stages = [
+            ['name' => 'Prospección', 'order' => 1, 'probability' => 10, 'color' => '#3b82f6', 'is_won' => false, 'is_lost' => false],
+            ['name' => 'Contacto & Calificación', 'order' => 2, 'probability' => 25, 'color' => '#6366f1', 'is_won' => false, 'is_lost' => false],
+            ['name' => 'Propuesta Comercial', 'order' => 3, 'probability' => 50, 'color' => '#8b5cf6', 'is_won' => false, 'is_lost' => false],
+            ['name' => 'Negociación', 'order' => 4, 'probability' => 75, 'color' => '#f59e0b', 'is_won' => false, 'is_lost' => false],
+            ['name' => 'Cierre Ganado', 'order' => 5, 'probability' => 100, 'color' => '#10b981', 'is_won' => true, 'is_lost' => false],
+            ['name' => 'Cierre Perdido', 'order' => 6, 'probability' => 0, 'color' => '#ef4444', 'is_won' => false, 'is_lost' => true],
+        ];
+
+        foreach ($stages as $stageData) {
+            \App\Modules\Crm\Models\PipelineStage::updateOrCreate(
+                ['tenant_id' => $tenant->id, 'pipeline_id' => $pipeline->id, 'name' => $stageData['name']],
+                $stageData
+            );
+        }
     }
 }

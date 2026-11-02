@@ -44,3 +44,4 @@ class UpdateCustomerRequest extends FormRequest
         ];
     }
 }
+

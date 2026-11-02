@@ -57,3 +57,4 @@ class Customer extends Model
         return $this->belongsTo(User::class, 'assigned_user_id');
     }
 }
+

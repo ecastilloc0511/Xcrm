@@ -47,3 +47,4 @@ class CreateCustomerRequest extends FormRequest
         ];
     }
 }
+

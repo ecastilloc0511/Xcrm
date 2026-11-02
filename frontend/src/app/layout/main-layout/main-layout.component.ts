@@ -95,15 +95,16 @@ import { TenantService } from '../../core/services/tenant.service';
               <span>Clientes & Contactos</span>
             </a>
 
-            <span class="flex items-center justify-between px-3.5 py-2 rounded-lg text-sm text-slate-400 opacity-60 cursor-not-allowed">
-              <span class="flex items-center gap-3">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                </svg>
-                Prospectos & Deals
-              </span>
-              <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Fase 4</span>
-            </span>
+            <a
+              routerLink="/crm/leads"
+              routerLinkActive="bg-indigo-600 text-white font-medium"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              <span>Prospectos (Leads)</span>
+            </a>
 
             <span class="flex items-center justify-between px-3.5 py-2 rounded-lg text-sm text-slate-400 opacity-60 cursor-not-allowed">
               <span class="flex items-center gap-3">

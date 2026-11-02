@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\V1\Core\BranchController;
 use App\Http\Controllers\Api\V1\Core\ModuleController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
 use App\Modules\Crm\Controllers\CustomerController;
+use App\Modules\Crm\Controllers\LeadController;
+use App\Modules\Crm\Controllers\PipelineController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -30,6 +32,17 @@ Route::prefix('v1')->group(function () {
             // Módulo CRM Core: Clientes y Contactos (Gated by CRM_CLIENTS)
             Route::middleware('module.active:CRM_CLIENTS')->group(function () {
                 Route::apiResource('crm/customers', CustomerController::class);
+            });
+
+            // Módulo CRM Core: Prospectos (Gated by CRM_LEADS)
+            Route::middleware('module.active:CRM_LEADS')->group(function () {
+                Route::post('crm/leads/{lead}/convert', [LeadController::class, 'convert']);
+                Route::apiResource('crm/leads', LeadController::class);
+            });
+
+            // Módulo CRM Core: Embudos de Venta (Gated by CRM_PIPELINES)
+            Route::middleware('module.active:CRM_PIPELINES')->group(function () {
+                Route::get('crm/pipelines', [PipelineController::class, 'index']);
             });
 
             // Endpoint de demostración de cotizaciones (Gated by CRM_QUOTES)
