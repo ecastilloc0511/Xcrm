@@ -9,6 +9,7 @@ use App\Modules\Crm\Controllers\CustomerController;
 use App\Modules\Crm\Controllers\LeadController;
 use App\Modules\Crm\Controllers\OpportunityController;
 use App\Modules\Crm\Controllers\PipelineController;
+use App\Modules\Crm\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -61,9 +62,13 @@ Route::prefix('v1')->group(function () {
                 Route::apiResource('crm/activities', ActivityController::class);
             });
 
-            // Endpoint de demostración de cotizaciones (Gated by CRM_QUOTES)
+            // Módulo CRM Core: Cotizaciones y Propuestas (Gated by CRM_QUOTES)
             Route::middleware('module.active:CRM_QUOTES')->group(function () {
                 Route::get('/crm/quotes-preview', [ModuleController::class, 'sampleProtectedResource']);
+                Route::post('crm/quotes/{quote}/send', [QuoteController::class, 'send']);
+                Route::post('crm/quotes/{quote}/accept', [QuoteController::class, 'accept']);
+                Route::post('crm/quotes/{quote}/reject', [QuoteController::class, 'reject']);
+                Route::apiResource('crm/quotes', QuoteController::class);
             });
         });
     });

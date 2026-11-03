@@ -1,6 +1,25 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-brand-blue: #2B7BFF;
+  --color-brand-blue-dark: #0F5BE6;
+  --color-brand-blue-light: #EBF2FF;
+  --color-brand-red: #FF3347;
+  --color-brand-red-dark: #E0142C;
+  --color-brand-red-light: #FFF0F1;
+  --color-brand-navy: #0A1024;
+  --color-brand-navy-card: #131B36;
+  --color-brand-navy-border: #1E2B52;
+}
+
 @layer base {
+  :root {
+    --brand-blue: #2B7BFF;
+    --brand-blue-dark: #0F5BE6;
+    --brand-red: #FF3347;
+    --brand-navy: #0A1024;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }

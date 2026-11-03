@@ -11,30 +11,33 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <div class="min-h-screen bg-white flex flex-col lg:flex-row">
       <!-- Left Column: Enterprise Brand Value Panel -->
-      <div class="hidden lg:flex lg:w-1/2 bg-slate-900 text-white flex-col justify-between p-12 lg:p-16 border-r border-slate-800 relative overflow-hidden">
+      <div class="hidden lg:flex lg:w-1/2 bg-[#0A1024] text-white flex-col justify-between p-12 lg:p-16 border-r border-[#172347] relative overflow-hidden">
         <!-- Subtle Grid Pattern Background -->
-        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(#2B7BFF 1px, transparent 1px); background-size: 28px 28px;"></div>
         
         <div>
           <!-- Logo & Brand Header -->
-          <div class="flex items-center gap-3">
-            <img src="logo.png" alt="XPERTS CRM Logo" class="w-11 h-11 rounded-xl object-contain shadow-sm bg-slate-950 border border-slate-800 p-0.5" />
+          <div class="flex items-center gap-3.5">
+            <img src="logo-symbol.svg" alt="XPERTS Logo" class="w-12 h-12 rounded-xl object-contain shadow-lg" />
             <div>
-              <span class="text-xl font-bold tracking-tight text-white">XPERTS CRM</span>
-              <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-widest">Enterprise SaaS Platform</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-2xl font-black tracking-tight text-white font-sans">XPERTS</span>
+                <span class="text-2xl font-black tracking-tight text-[#2B7BFF]">CRM</span>
+              </div>
+              <span class="block text-[11px] font-semibold text-[#8C9BBF] uppercase tracking-widest">Enterprise Multi-Tenant SaaS</span>
             </div>
           </div>
 
           <!-- Main Value Pitch -->
           <div class="mt-20 max-w-lg">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700/80 mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131B36] text-[#B8C2DA] text-xs font-semibold border border-[#1E2B52] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#2B7BFF] animate-pulse"></span>
               Plataforma Multiempresa Certificada
             </span>
             <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Gestión Comercial y Operativa para Grandes Empresas
             </h1>
-            <p class="mt-4 text-base text-slate-300 leading-relaxed font-normal">
+            <p class="mt-4 text-base text-[#9AA8CC] leading-relaxed font-normal">
               Aislamiento de datos estricto por empresa, integración con Facturación Electrónica SAT (FEL Guatemala), soporte multimoneda GTQ/USD y control modular avanzado.
             </p>
           </div>
@@ -42,34 +45,43 @@ import { AuthService } from '../../../core/services/auth.service';
           <!-- Feature Bullets -->
           <div class="mt-12 space-y-4 max-w-md">
             <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Aislamiento Zero-Leak:</strong> Cada empresa opera con partición lógica absoluta y trazabilidad en bitácoras de auditoría.</p>
+              <div class="w-5 h-5 rounded-full bg-[#2B7BFF]/20 text-[#2B7BFF] flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
+              <p class="text-xs text-[#9AA8CC]"><strong class="text-white">Aislamiento Zero-Leak:</strong> Cada empresa opera con partición lógica absoluta y trazabilidad en bitácoras de auditoría.</p>
             </div>
             <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Facturación FEL SAT:</strong> Preparado para emisión de facturas electrónicas y cotizaciones con normativa tributaria.</p>
+              <div class="w-5 h-5 rounded-full bg-[#FF3347]/20 text-[#FF3347] flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
+              <p class="text-xs text-[#9AA8CC]"><strong class="text-white">Facturación FEL SAT:</strong> Preparado para emisión de facturas electrónicas y cotizaciones con normativa tributaria.</p>
             </div>
             <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Arquitectura Modular:</strong> Activa únicamente los módulos requeridos por cada sucursal o filial empresarial.</p>
+              <div class="w-5 h-5 rounded-full bg-[#2B7BFF]/20 text-[#2B7BFF] flex items-center justify-center text-xs shrink-0 mt-0.5 font-bold">✓</div>
+              <p class="text-xs text-[#9AA8CC]"><strong class="text-white">Arquitectura Modular:</strong> Activa únicamente los módulos requeridos por cada sucursal o filial empresarial.</p>
             </div>
           </div>
         </div>
 
         <!-- Footer Note -->
-        <div class="text-xs text-slate-500 flex items-center justify-between border-t border-slate-800/80 pt-6">
+        <div class="text-xs text-[#627096] flex items-center justify-between border-t border-[#172347] pt-6">
           <span>&copy; {{ currentYear }} XPERTS Developers. Todos los derechos reservados.</span>
-          <span>Guatemala &bull; LATAM</span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-[#8C9BBF]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2B7BFF]"></span>
+            Guatemala &bull; LATAM
+          </span>
         </div>
       </div>
 
       <!-- Right Column: Clean Authentication Form -->
       <div class="flex-1 flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20 xl:px-24 bg-slate-50">
-        <div class="max-w-md w-full mx-auto bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
+        <div class="max-w-md w-full mx-auto bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(10,16,36,0.06)]">
           <!-- Mobile Brand Indicator -->
-          <div class="lg:hidden flex items-center gap-2.5 mb-8">
-            <img src="logo.png" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-slate-950 border border-slate-800 p-0.5" />
-            <span class="text-lg font-bold text-slate-900 tracking-tight">XPERTS CRM</span>
+          <div class="lg:hidden flex items-center gap-3 mb-8">
+            <img src="logo-symbol.svg" alt="XPERTS Logo" class="w-10 h-10 rounded-xl object-contain shadow-xs" />
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-xl font-black tracking-tight text-slate-900 font-sans">XPERTS</span>
+                <span class="text-xl font-black tracking-tight text-[#2B7BFF]">CRM</span>
+              </div>
+              <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Enterprise Platform</span>
+            </div>
           </div>
 
           <div class="mb-8">
@@ -91,27 +103,25 @@ import { AuthService } from '../../../core/services/auth.service';
           }
 
           <!-- Form -->
-          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Correo Electrónico Corporativo
               </label>
-              <div class="relative">
-                <input
-                  type="email"
-                  formControlName="email"
-                  placeholder="admin@xpertscrm.com"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition shadow-xs"
-                />
-              </div>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="ejemplo@empresa.com"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#2B7BFF]/25 focus:border-[#2B7BFF] transition shadow-xs"
+              />
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                   Contraseña
                 </label>
-                <span class="text-xs text-indigo-600 hover:text-indigo-700 font-medium cursor-pointer">
+                <span class="text-xs text-[#2B7BFF] font-medium hover:underline cursor-pointer">
                   ¿Olvidaste tu contraseña?
                 </span>
               </div>
@@ -119,14 +129,14 @@ import { AuthService } from '../../../core/services/auth.service';
                 type="password"
                 formControlName="password"
                 placeholder="••••••••••••"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition shadow-xs"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#2B7BFF]/25 focus:border-[#2B7BFF] transition shadow-xs"
               />
             </div>
 
             <button
               type="submit"
               [disabled]="form.invalid || loading()"
-              class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer mt-2"
+              class="w-full py-2.5 px-4 rounded-lg bg-[#2B7BFF] hover:bg-[#0F5BE6] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
               @if (loading()) {
                 <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
@@ -148,7 +158,7 @@ import { AuthService } from '../../../core/services/auth.service';
               </span>
               <div class="inline-flex items-center gap-2 text-xs font-mono font-medium text-slate-700 bg-white px-2.5 py-1 rounded border border-slate-200 shadow-xs">
                 <span>admin&#64;xpertscrm.com</span>
-                <span class="text-slate-300">|</span>
+                <span class="text-slate-300">/</span>
                 <span>Password123!</span>
               </div>
             </div>
@@ -163,9 +173,9 @@ export class LoginComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
+  readonly currentYear = new Date().getFullYear();
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
-  readonly currentYear = new Date().getFullYear();
 
   readonly form = this.fb.group({
     email: ['admin@xpertscrm.com', [Validators.required, Validators.email]],
@@ -181,17 +191,15 @@ export class LoginComponent {
     const { email, password } = this.form.getRawValue();
 
     this.authService.login({ email: email!, password: password! }).subscribe({
-      next: (res) => {
+      next: () => {
         this.loading.set(false);
-        if (res.success) {
-          this.router.navigate(['/dashboard']);
-        } else {
-          this.errorMessage.set(res.error?.message ?? 'Credenciales incorrectas');
-        }
+        this.router.navigate(['/dashboard']);
       },
       error: (err) => {
         this.loading.set(false);
-        this.errorMessage.set(err.error?.error?.message ?? 'Error al conectar con el servidor.');
+        this.errorMessage.set(
+          err.error?.message || 'Error al autenticar. Verifica tus credenciales.'
+        );
       },
     });
   }
