@@ -54,3 +54,4 @@ class QuoteResource extends JsonResource
         ];
     }
 }
+

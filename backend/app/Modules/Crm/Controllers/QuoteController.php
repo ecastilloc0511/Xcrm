@@ -194,3 +194,4 @@ class QuoteController extends Controller
         ]);
     }
 }
+

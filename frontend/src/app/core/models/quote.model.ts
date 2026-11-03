@@ -52,3 +52,4 @@ export interface Quote {
   items_count?: number;
   created_at: string;
 }
+

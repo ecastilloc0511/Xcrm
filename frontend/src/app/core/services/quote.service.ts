@@ -59,3 +59,4 @@ export class QuoteService {
     return this.http.post<SingleQuoteResponse>(`${this.baseUrl}/${id}/reject`, {});
   }
 }
+

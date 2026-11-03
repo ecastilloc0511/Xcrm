@@ -57,3 +57,4 @@ class CreateQuoteRequest extends FormRequest
         ];
     }
 }
+

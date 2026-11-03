@@ -59,3 +59,4 @@ class UpdateQuoteRequest extends FormRequest
         ];
     }
 }
+

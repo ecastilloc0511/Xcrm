@@ -22,3 +22,4 @@ class QuoteItemResource extends JsonResource
         ];
     }
 }
+

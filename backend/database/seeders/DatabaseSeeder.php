@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Core\Models\Branch;
 use App\Core\Models\Role;
+use App\Core\Models\Subscription;
 use App\Core\Models\Tenant;
 use App\Core\Models\TenantUser;
 use App\Models\User;
@@ -19,6 +20,7 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             RoleSeeder::class,
             ModuleCatalogSeeder::class,
+            PlanSeeder::class,
         ]);
 
         // 2. Crear Tenant Demo inicial
@@ -36,6 +38,21 @@ class DatabaseSeeder extends Seeder
                     'allow_cross_branch_view' => false,
                 ],
                 'trial_ends_at' => now()->addMonths(6),
+            ]
+        );
+
+        // Suscripción Activa del Tenant Demo
+        Subscription::updateOrCreate(
+            ['tenant_id' => $tenant->id],
+            [
+                'plan_id' => 'pro',
+                'billing_cycle' => 'monthly',
+                'status' => 'active',
+                'amount' => 699.0000,
+                'currency' => 'GTQ',
+                'starts_at' => now()->subDays(15),
+                'renews_at' => now()->addDays(15),
+                'trial_ends_at' => null,
             ]
         );
 

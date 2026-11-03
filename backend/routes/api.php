@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Core\BranchController;
 use App\Http\Controllers\Api\V1\Core\ModuleController;
+use App\Http\Controllers\Api\V1\Core\SubscriptionController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
 use App\Modules\Crm\Controllers\ActivityController;
 use App\Modules\Crm\Controllers\CustomerController;
@@ -25,7 +26,13 @@ Route::prefix('v1')->group(function () {
         Route::middleware('tenant.member')->group(function () {
             Route::get('/tenants/current', [TenantController::class, 'current']);
             Route::get('/branches', [BranchController::class, 'index']);
-            Route::post('/branches', [BranchController::class, 'store']);
+            Route::post('/branches', [BranchController::class, 'store'])->middleware('quota:branches');
+
+            // Suscripciones y planes
+            Route::get('/subscriptions/current', [SubscriptionController::class, 'current']);
+            Route::get('/subscriptions/plans', [SubscriptionController::class, 'plans']);
+            Route::post('/subscriptions/change-plan', [SubscriptionController::class, 'changePlan']);
+            Route::post('/subscriptions/cancel', [SubscriptionController::class, 'cancel']);
 
             // Catálogo y gestión de módulos
             Route::get('/modules', [ModuleController::class, 'index']);
