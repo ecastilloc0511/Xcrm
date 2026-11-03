@@ -14,8 +14,8 @@ use App\Modules\Crm\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    // Rutas públicas de autenticación
-    Route::post('/auth/login', [AuthController::class, 'login']);
+    // Rutas públicas de autenticación (Rate-limited: 6 intentos por minuto para prevenir fuerza bruta)
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 
     // Rutas autenticadas globales
     Route::middleware('auth:sanctum')->group(function () {

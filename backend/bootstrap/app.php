@@ -4,6 +4,7 @@ use App\Core\Middleware\CheckModuleActive;
 use App\Core\Middleware\EnsureTenantAccess;
 use App\Core\Middleware\TenantResolutionMiddleware;
 use App\Http\Middleware\CheckTenantQuota;
+use App\Http\Middleware\SecurityHeadersMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prependToGroup('api', TenantResolutionMiddleware::class);
+        $middleware->appendToGroup('api', SecurityHeadersMiddleware::class);
         $middleware->alias([
             'tenant.member' => EnsureTenantAccess::class,
             'module.active' => CheckModuleActive::class,
