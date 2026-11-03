@@ -107,5 +107,47 @@ class DatabaseSeeder extends Seeder
                 $stageData
             );
         }
+
+        // 8. Crear Cliente y Oportunidad de Demostración
+        $customer = \App\Modules\Crm\Models\Customer::updateOrCreate(
+            ['tenant_id' => $tenant->id, 'code' => 'CLI-DEMO-001'],
+            [
+                'name' => 'Corporación Comercial de Guatemala, S.A.',
+                'commercial_name' => 'CorpoGuate',
+                'tax_id' => '1234567-8',
+                'email' => 'compras@corpoguate.com.gt',
+                'phone' => '+502 2345-6789',
+                'address' => 'Avenida Reforma 12-01 Zona 10, Edificio Reforma Real',
+                'department' => 'Guatemala',
+                'municipality' => 'Guatemala',
+                'type' => 'company',
+                'status' => 'active',
+                'credit_limit' => 50000.0000,
+            ]
+        );
+
+        $propuestaStage = \App\Modules\Crm\Models\PipelineStage::where('tenant_id', $tenant->id)
+            ->where('pipeline_id', $pipeline->id)
+            ->where('name', 'Propuesta Comercial')
+            ->first();
+
+        if ($propuestaStage) {
+            \App\Modules\Crm\Models\Opportunity::updateOrCreate(
+                ['tenant_id' => $tenant->id, 'code' => 'OPP-2026-001'],
+                [
+                    'name' => 'Implementación XPERTS CRM Enterprise (50 Licencias)',
+                    'customer_id' => $customer->id,
+                    'pipeline_id' => $pipeline->id,
+                    'pipeline_stage_id' => $propuestaStage->id,
+                    'assigned_user_id' => $adminUser->id,
+                    'amount' => 75000.0000,
+                    'currency' => 'GTQ',
+                    'probability' => $propuestaStage->probability,
+                    'expected_close_date' => now()->addDays(20)->toDateString(),
+                    'status' => 'open',
+                    'notes' => 'Cliente de alta prioridad interesado en facturación electrónica SAT FEL y control de inventarios.',
+                ]
+            );
+        }
     }
 }

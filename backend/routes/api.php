@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Core\ModuleController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
 use App\Modules\Crm\Controllers\CustomerController;
 use App\Modules\Crm\Controllers\LeadController;
+use App\Modules\Crm\Controllers\OpportunityController;
 use App\Modules\Crm\Controllers\PipelineController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,14 @@ Route::prefix('v1')->group(function () {
             // Módulo CRM Core: Embudos de Venta (Gated by CRM_PIPELINES)
             Route::middleware('module.active:CRM_PIPELINES')->group(function () {
                 Route::get('crm/pipelines', [PipelineController::class, 'index']);
+            });
+
+            // Módulo CRM Core: Oportunidades de Venta (Gated by CRM_OPPORTUNITIES)
+            Route::middleware('module.active:CRM_OPPORTUNITIES')->group(function () {
+                Route::post('crm/opportunities/{opportunity}/won', [OpportunityController::class, 'won']);
+                Route::post('crm/opportunities/{opportunity}/lost', [OpportunityController::class, 'lost']);
+                Route::post('crm/opportunities/{opportunity}/move-stage', [OpportunityController::class, 'moveStage']);
+                Route::apiResource('crm/opportunities', OpportunityController::class);
             });
 
             // Endpoint de demostración de cotizaciones (Gated by CRM_QUOTES)

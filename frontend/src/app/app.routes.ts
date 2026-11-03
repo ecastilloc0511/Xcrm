@@ -6,6 +6,7 @@ import { BranchesComponent } from './features/branches/branches.component';
 import { ModulesComponent } from './features/modules/modules.component';
 import { CustomersComponent } from './features/crm/customers/customers.component';
 import { LeadsComponent } from './features/crm/leads/leads.component';
+import { OpportunitiesComponent } from './features/crm/opportunities/opportunities.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'modules', component: ModulesComponent },
       { path: 'crm/customers', component: CustomersComponent },
       { path: 'crm/leads', component: LeadsComponent },
+      { path: 'crm/opportunities', component: OpportunitiesComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
