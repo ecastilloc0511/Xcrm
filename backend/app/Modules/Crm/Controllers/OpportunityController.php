@@ -171,3 +171,4 @@ class OpportunityController extends Controller
         return new OpportunityResource($opportunity);
     }
 }
+

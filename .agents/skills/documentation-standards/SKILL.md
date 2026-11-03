@@ -14,3 +14,4 @@ Estándares para la documentación viva del proyecto en `/docs`.
 - `/docs/qa/`: Planes de pruebas, casos E2E con Playwright, matriz de seguridad.
 
 Toda nueva entidad o módulo debe reflejarse en los documentos de arquitectura y diccionario de datos correspondientes.
+

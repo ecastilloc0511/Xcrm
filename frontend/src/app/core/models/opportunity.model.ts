@@ -65,3 +65,4 @@ export interface CreateOpportunityDto {
   expected_close_date?: string;
   notes?: string;
 }
+

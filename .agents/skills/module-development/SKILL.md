@@ -21,3 +21,4 @@ backend/app/Modules/{ModuleName}/
 - Registrar el módulo en la tabla `modules` mediante seeders.
 - Proteger rutas con el middleware `module.active:{MODULE_CODE}`.
 - La desactivación de un módulo nunca destruye datos existentes; simplemente suspende el acceso al endpoint retornando HTTP 403 con código de error `MODULE_NOT_ACTIVE`.
+

@@ -15,3 +15,4 @@ Reglas y controles de aislamiento de inquilinos en XPERTS CRM.
    - `storage/tenants/{tenant_id}/...`
    - Claves de caché prefijadas con `cache:tenant_{tenant_id}:...`
    - Jobs en colas deben restaurar el contexto del tenant.
+

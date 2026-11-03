@@ -140,3 +140,4 @@ class Opportunity extends Model
         $this->save();
     }
 }
+

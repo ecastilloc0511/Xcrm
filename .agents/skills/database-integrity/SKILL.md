@@ -15,3 +15,4 @@ Estándares de base de datos para XPERTS CRM.
    - Restricciones compuestas `UNIQUE (tenant_id, code)` o `UNIQUE (tenant_id, slug)`.
 3. **Transacciones Atómicas**: Toda operación financiera o multi-tabla debe ejecutarse dentro de `DB::transaction()`.
 4. **Migraciones Seguras**: Cero migraciones destructivas en producción.
+

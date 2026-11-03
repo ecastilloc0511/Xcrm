@@ -54,3 +54,4 @@ class CreateOpportunityRequest extends FormRequest
         ];
     }
 }
+

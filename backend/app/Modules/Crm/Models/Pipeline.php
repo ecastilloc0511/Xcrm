@@ -32,3 +32,4 @@ class Pipeline extends Model
         return $this->hasMany(PipelineStage::class, 'pipeline_id')->orderBy('order', 'asc');
     }
 }
+

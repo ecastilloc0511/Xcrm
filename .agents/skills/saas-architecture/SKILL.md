@@ -12,3 +12,4 @@ Esta skill define los principios arquitectónicos del Core SaaS de XPERTS CRM.
 2. **Contexto de Inquilino (`TenantContext`)**: Todo request autenticado debe resolver e inicializar el inquilino activo.
 3. **Desacoplamiento**: Los módulos no acceden directamente a las tablas internas de otros módulos sin interfaces o eventos de dominio.
 4. **Thin Controllers**: Los controladores se limitan a recibir peticiones validadas (`FormRequest`), delegar en servicios o modelos y responder con recursos (`JsonResource`).
+

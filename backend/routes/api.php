@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Core\BranchController;
 use App\Http\Controllers\Api\V1\Core\ModuleController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
+use App\Modules\Crm\Controllers\ActivityController;
 use App\Modules\Crm\Controllers\CustomerController;
 use App\Modules\Crm\Controllers\LeadController;
 use App\Modules\Crm\Controllers\OpportunityController;
@@ -52,6 +53,12 @@ Route::prefix('v1')->group(function () {
                 Route::post('crm/opportunities/{opportunity}/lost', [OpportunityController::class, 'lost']);
                 Route::post('crm/opportunities/{opportunity}/move-stage', [OpportunityController::class, 'moveStage']);
                 Route::apiResource('crm/opportunities', OpportunityController::class);
+            });
+
+            // Módulo CRM Core: Tareas y Actividades (Gated by CRM_ACTIVITIES)
+            Route::middleware('module.active:CRM_ACTIVITIES')->group(function () {
+                Route::post('crm/activities/{activity}/complete', [ActivityController::class, 'complete']);
+                Route::apiResource('crm/activities', ActivityController::class);
             });
 
             // Endpoint de demostración de cotizaciones (Gated by CRM_QUOTES)

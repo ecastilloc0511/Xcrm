@@ -15,3 +15,4 @@
 4. **Frontend Moderno**:
    - Angular Standalone Components, Signals y Tailwind CSS.
    - Seguridad y autorización resueltas en el backend; frontend solo adapta la experiencia.
+

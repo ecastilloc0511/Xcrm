@@ -32,3 +32,4 @@ class LeadResource extends JsonResource
         ];
     }
 }
+

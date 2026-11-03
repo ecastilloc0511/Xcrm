@@ -63,3 +63,4 @@ class UpdateOpportunityRequest extends FormRequest
         ];
     }
 }
+

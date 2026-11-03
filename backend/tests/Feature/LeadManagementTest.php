@@ -218,3 +218,4 @@ class LeadManagementTest extends TestCase
             ->assertJsonPath('error.code', 'MODULE_NOT_ACTIVE');
     }
 }
+

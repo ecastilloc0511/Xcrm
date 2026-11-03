@@ -42,3 +42,4 @@ class UpdateLeadRequest extends FormRequest
         ];
     }
 }
+

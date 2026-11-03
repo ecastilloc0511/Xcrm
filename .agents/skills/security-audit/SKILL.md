@@ -12,3 +12,4 @@ Políticas de seguridad y auditoría continua para XPERTS CRM.
 2. **Sanitización de Datos**: Form Requests con reglas estrictas de validación (`string|max:255`, `email`, `numeric`, `in:valores`).
 3. **Audit Trails**: Registro en `audit_logs` para acciones críticas (creación, edición, eliminación, cambios de estado y accesos sensibles).
 4. **Protección contra Inyección**: Uso exclusivo de Eloquent ORM o sentencias preparadas de PDO.
+

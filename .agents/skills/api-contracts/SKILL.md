@@ -34,3 +34,4 @@ Estándares de diseño de API REST para XPERTS CRM.
 4. **Encabezados Requeridos**:
    - `Authorization: Bearer <sanctum_token>`
    - `X-Tenant-ID: <tenant_id>`
+

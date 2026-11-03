@@ -49,3 +49,4 @@ export class LeadService {
     return this.http.post<ApiResponse<{ lead: Lead; customer: Customer }>>(`${this.API_URL}/${id}/convert`, payload);
   }
 }
+

@@ -14,3 +14,4 @@ Control de calidad previo a la finalización de cualquier slice o funcionalidad.
    - Module gating (verificación de 403 cuando el módulo está inactivo).
 2. **Frontend Compilación Limpia**: `npm run build` sin errores ni advertencias críticas.
 3. **Validación de Tipos y DTOs**: TypeScript estricto en el frontend y `FormRequest` tipados en el backend.
+

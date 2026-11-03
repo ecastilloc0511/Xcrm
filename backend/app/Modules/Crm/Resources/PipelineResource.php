@@ -20,3 +20,4 @@ class PipelineResource extends JsonResource
         ];
     }
 }
+
