@@ -17,16 +17,16 @@ import { Customer } from '../../../core/models/customer.model';
       <!-- Top Action Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-white tracking-tight">Oportunidades de Venta (Deals)</h2>
-          <p class="text-xs text-slate-400 mt-1">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight">Oportunidades de Venta (Deals)</h2>
+          <p class="text-xs text-slate-500 mt-1">
             Pronóstico de ingresos, seguimiento comercial y control de etapas para
-            <strong class="text-slate-300">{{ tenantService.currentTenant()?.commercial_name }}</strong>
+            <strong class="text-slate-800">{{ tenantService.currentTenant()?.commercial_name }}</strong>
           </p>
         </div>
 
         <button
           (click)="openCreateModal()"
-          class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition shadow-sm flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+          class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-xs flex items-center gap-2 cursor-pointer self-start sm:self-auto"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -37,53 +37,53 @@ import { Customer } from '../../../core/models/customer.model';
 
       <!-- Metrics KPI Overview -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+        <div class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs flex items-center justify-between">
           <div>
-            <div class="text-xs text-slate-400 font-medium">Cartera Abierta (GTQ)</div>
-            <div class="text-xl font-bold text-emerald-400 mt-1">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Cartera Abierta (GTQ)</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">
               Q{{ openAmountGtq() | number:'1.2-2' }}
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-xs">
             GTQ
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+        <div class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs flex items-center justify-between">
           <div>
-            <div class="text-xs text-slate-400 font-medium">Cartera Abierta (USD)</div>
-            <div class="text-xl font-bold text-blue-400 mt-1">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Cartera Abierta (USD)</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">
               \${{ openAmountUsd() | number:'1.2-2' }}
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-xs">
             USD
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+        <div class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs flex items-center justify-between">
           <div>
-            <div class="text-xs text-slate-400 font-medium">Tratos Ganados</div>
-            <div class="text-xl font-bold text-indigo-400 mt-1">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tratos Ganados</div>
+            <div class="text-xl font-bold text-emerald-600 mt-1">
               {{ wonCount() }}
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
             </svg>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+        <div class="bg-white border border-slate-200/90 rounded-xl p-4 shadow-xs flex items-center justify-between">
           <div>
-            <div class="text-xs text-slate-400 font-medium">Total Oportunidades</div>
-            <div class="text-xl font-bold text-white mt-1">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Oportunidades</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">
               {{ opportunities().length }}
             </div>
           </div>
-          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
             </svg>
           </div>
@@ -91,14 +91,14 @@ import { Customer } from '../../../core/models/customer.model';
       </div>
 
       <!-- Filters & Search Toolbar -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-sm">
+      <div class="bg-white border border-slate-200/90 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xs">
         <div class="w-full md:w-96 relative">
           <input
             type="text"
             [value]="searchQuery()"
             (input)="onSearchInput($event)"
             placeholder="Buscar por nombre o código de oportunidad..."
-            class="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            class="w-full pl-9 pr-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
           />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -109,7 +109,7 @@ import { Customer } from '../../../core/models/customer.model';
           <select
             [value]="selectedStatus()"
             (change)="onStatusChange($event)"
-            class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs focus:outline-none cursor-pointer"
+            class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:outline-none cursor-pointer"
           >
             <option value="">Todos los Estados</option>
             <option value="open">Abierta</option>
@@ -121,7 +121,7 @@ import { Customer } from '../../../core/models/customer.model';
           <select
             [value]="selectedCurrency()"
             (change)="onCurrencyChange($event)"
-            class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs focus:outline-none cursor-pointer"
+            class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:outline-none cursor-pointer"
           >
             <option value="">Todas las Monedas</option>
             <option value="GTQ">Quetzales (GTQ)</option>
@@ -131,54 +131,54 @@ import { Customer } from '../../../core/models/customer.model';
       </div>
 
       <!-- Opportunities Table / Cards -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-sm overflow-hidden">
-        <div *ngIf="isLoading()" class="py-16 text-center text-slate-500 text-sm">
-          <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500 mb-3"></div>
+      <div class="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
+        <div *ngIf="isLoading()" class="py-16 text-center text-slate-400 text-sm">
+          <div class="inline-block animate-spin rounded-full h-7 w-7 border-b-2 border-indigo-600 mb-2"></div>
           <p>Cargando oportunidades...</p>
         </div>
 
-        <div *ngIf="!isLoading() && opportunities().length === 0" class="py-16 text-center text-slate-500">
-          <svg class="w-12 h-12 mx-auto text-slate-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div *ngIf="!isLoading() && opportunities().length === 0" class="py-16 text-center text-slate-400">
+          <svg class="w-10 h-10 mx-auto text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
           </svg>
-          <p class="text-sm font-medium text-slate-300">No se encontraron oportunidades registradas</p>
-          <p class="text-xs text-slate-500 mt-1">Crea una nueva oportunidad o ajusta tus filtros de búsqueda.</p>
+          <p class="text-sm font-semibold text-slate-700">No se encontraron oportunidades registradas</p>
+          <p class="text-xs text-slate-400 mt-1">Crea una nueva oportunidad o ajusta tus filtros.</p>
         </div>
 
         <div *ngIf="!isLoading() && opportunities().length > 0" class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
               <tr>
-                <th class="px-4 py-3">Código & Oportunidad</th>
-                <th class="px-4 py-3">Cliente</th>
-                <th class="px-4 py-3">Etapa & Probabilidad</th>
-                <th class="px-4 py-3 text-right">Valor Estimado</th>
-                <th class="px-4 py-3">Cierre Estimado</th>
-                <th class="px-4 py-3">Estado</th>
-                <th class="px-4 py-3 text-right">Acciones</th>
+                <th class="px-5 py-3.5">Código & Oportunidad</th>
+                <th class="px-5 py-3.5">Cliente</th>
+                <th class="px-5 py-3.5">Etapa & Probabilidad</th>
+                <th class="px-5 py-3.5 text-right">Valor Estimado</th>
+                <th class="px-5 py-3.5">Cierre Estimado</th>
+                <th class="px-5 py-3.5">Estado</th>
+                <th class="px-5 py-3.5 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
-              <tr *ngFor="let opp of opportunities()" class="hover:bg-slate-800/40 transition">
-                <td class="px-4 py-3">
-                  <div class="font-medium text-white text-sm">{{ opp.name }}</div>
-                  <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
-                    <span class="font-mono bg-slate-800 px-1.5 py-0.5 rounded text-indigo-400">{{ opp.code }}</span>
-                    <span *ngIf="opp.assigned_user" class="text-slate-400">👤 {{ opp.assigned_user.name }}</span>
+            <tbody class="divide-y divide-slate-100">
+              <tr *ngFor="let opp of opportunities()" class="hover:bg-slate-50/80 transition">
+                <td class="px-5 py-3.5">
+                  <div class="font-semibold text-slate-900 text-xs">{{ opp.name }}</div>
+                  <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+                    <span class="font-mono bg-slate-100 px-1.5 py-0.2 rounded text-indigo-600 font-semibold">{{ opp.code }}</span>
+                    <span *ngIf="opp.assigned_user" class="text-slate-500">👤 {{ opp.assigned_user.name }}</span>
                   </div>
                 </td>
-                <td class="px-4 py-3">
-                  <div class="font-medium text-slate-200">{{ opp.customer?.name || 'Sin Cliente' }}</div>
-                  <div *ngIf="opp.customer?.tax_id" class="text-[11px] text-slate-400 font-mono">
+                <td class="px-5 py-3.5">
+                  <div class="font-medium text-slate-900">{{ opp.customer?.name || 'Sin Cliente' }}</div>
+                  <div *ngIf="opp.customer?.tax_id" class="text-[10px] text-slate-400 font-mono">
                     NIT: {{ opp.customer?.tax_id }}
                   </div>
                 </td>
-                <td class="px-4 py-3">
+                <td class="px-5 py-3.5">
                   <div class="flex items-center gap-1.5 mb-1">
-                    <span class="w-2 h-2 rounded-full" [style.backgroundColor]="opp.stage?.color || '#6366f1'"></span>
-                    <span class="font-medium text-slate-200">{{ opp.stage?.name || 'Etapa' }}</span>
+                    <span class="w-2 h-2 rounded-full" [style.backgroundColor]="opp.stage?.color || '#4f46e5'"></span>
+                    <span class="font-medium text-slate-800">{{ opp.stage?.name || 'Etapa' }}</span>
                   </div>
-                  <div class="w-28 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                  <div class="w-28 bg-slate-200 rounded-full h-1.5 overflow-hidden">
                     <div
                       class="h-1.5 rounded-full"
                       [style.width.%]="opp.probability"
@@ -191,35 +191,34 @@ import { Customer } from '../../../core/models/customer.model';
                   </div>
                   <span class="text-[10px] text-slate-400 font-mono mt-0.5 inline-block">{{ opp.probability }}% prob.</span>
                 </td>
-                <td class="px-4 py-3 text-right">
-                  <div class="text-sm font-bold" [ngClass]="opp.currency === 'USD' ? 'text-blue-400' : 'text-emerald-400'">
+                <td class="px-5 py-3.5 text-right">
+                  <div class="text-xs font-bold font-mono text-slate-900">
                     {{ opp.currency === 'USD' ? '$' : 'Q' }}{{ opp.amount | number:'1.2-2' }}
                   </div>
-                  <div class="text-[10px] text-slate-500 uppercase">{{ opp.currency }}</div>
+                  <div class="text-[10px] text-slate-400 uppercase font-mono">{{ opp.currency }}</div>
                 </td>
-                <td class="px-4 py-3 text-slate-400">
+                <td class="px-5 py-3.5 text-slate-500 font-mono">
                   {{ opp.expected_close_date || 'No definida' }}
                 </td>
-                <td class="px-4 py-3">
+                <td class="px-5 py-3.5">
                   <span
-                    class="px-2 py-0.5 text-[11px] font-medium rounded-full"
+                    class="px-2 py-0.5 text-[10px] font-bold rounded-full"
                     [ngClass]="{
-                      'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20': opp.status === 'won',
-                      'bg-rose-500/10 text-rose-400 border border-rose-500/20': opp.status === 'lost',
-                      'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20': opp.status === 'open',
-                      'bg-slate-700 text-slate-300': opp.status === 'cancelled'
+                      'bg-emerald-50 text-emerald-700 border border-emerald-200': opp.status === 'won',
+                      'bg-rose-50 text-rose-700 border border-rose-200': opp.status === 'lost',
+                      'bg-indigo-50 text-indigo-700 border border-indigo-200': opp.status === 'open',
+                      'bg-slate-100 text-slate-600': opp.status === 'cancelled'
                     }"
                   >
                     {{ opp.status === 'won' ? 'Ganada' : opp.status === 'lost' ? 'Perdida' : opp.status === 'open' ? 'Abierta' : 'Cancelada' }}
                   </span>
                 </td>
-                <td class="px-4 py-3 text-right space-x-1">
-                  <!-- Quick Won / Lost Buttons if open -->
+                <td class="px-5 py-3.5 text-right space-x-1">
                   <button
                     *ngIf="opp.status === 'open'"
                     (click)="markWon(opp)"
                     title="Marcar como Ganada"
-                    class="p-1 rounded hover:bg-emerald-500/20 text-emerald-400 transition"
+                    class="p-1 rounded hover:bg-emerald-50 text-emerald-600 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -229,7 +228,7 @@ import { Customer } from '../../../core/models/customer.model';
                     *ngIf="opp.status === 'open'"
                     (click)="openLostModal(opp)"
                     title="Marcar como Perdida"
-                    class="p-1 rounded hover:bg-rose-500/20 text-rose-400 transition"
+                    class="p-1 rounded hover:bg-rose-50 text-rose-600 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -238,7 +237,7 @@ import { Customer } from '../../../core/models/customer.model';
                   <button
                     (click)="deleteOpportunity(opp)"
                     title="Eliminar"
-                    class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-400 transition"
+                    class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-rose-600 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -252,48 +251,46 @@ import { Customer } from '../../../core/models/customer.model';
       </div>
 
       <!-- Create Opportunity Modal -->
-      <div *ngIf="showCreateModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-fade-in">
-          <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-            <h3 class="text-base font-bold text-white">Nueva Oportunidad Comercial</h3>
-            <button (click)="closeCreateModal()" class="text-slate-400 hover:text-white transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
+      <div *ngIf="showCreateModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-2xs">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl overflow-hidden shadow-xl">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Nueva Oportunidad Comercial</h3>
+            <button (click)="closeCreateModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+              &times;
             </button>
           </div>
 
           <form [formGroup]="oppForm" (ngSubmit)="submitCreateOpportunity()" class="p-6 space-y-4">
-            <div *ngIf="modalError()" class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+            <div *ngIf="modalError()" class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs">
               {{ modalError() }}
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Código *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Código *</label>
                 <input
                   type="text"
                   formControlName="code"
                   placeholder="Ej: OPP-2026-001"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre / Título del Trato *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nombre / Título del Trato *</label>
                 <input
                   type="text"
                   formControlName="name"
                   placeholder="Ej: Licenciamiento XPERTS CRM (100 usuarios)"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Cliente Asociado *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Cliente Asociado *</label>
                 <select
                   formControlName="customer_id"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 >
                   <option value="">Seleccione un cliente...</option>
                   <option *ngFor="let c of customers()" [value]="c.id">
@@ -303,11 +300,11 @@ import { Customer } from '../../../core/models/customer.model';
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Embudo de Ventas *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Embudo de Ventas *</label>
                 <select
                   formControlName="pipeline_id"
                   (change)="onPipelineSelected($event)"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 >
                   <option value="">Seleccione un embudo...</option>
                   <option *ngFor="let p of pipelines()" [value]="p.id">
@@ -317,10 +314,10 @@ import { Customer } from '../../../core/models/customer.model';
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Etapa Inicial *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Etapa Inicial *</label>
                 <select
                   formControlName="pipeline_stage_id"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 >
                   <option value="">Seleccione una etapa...</option>
                   <option *ngFor="let s of availableStages()" [value]="s.id">
@@ -330,21 +327,21 @@ import { Customer } from '../../../core/models/customer.model';
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Monto Estimado</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Monto Estimado</label>
                 <input
                   type="number"
                   step="0.01"
                   formControlName="amount"
                   placeholder="0.00"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Moneda *</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Moneda *</label>
                 <select
                   formControlName="currency"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 >
                   <option value="GTQ">Quetzales (GTQ)</option>
                   <option value="USD">Dólares (USD)</option>
@@ -352,37 +349,37 @@ import { Customer } from '../../../core/models/customer.model';
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Fecha Estimada de Cierre</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Fecha Estimada de Cierre</label>
                 <input
                   type="date"
                   formControlName="expected_close_date"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Notas Comerciales</label>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Notas Comerciales</label>
                 <textarea
                   rows="3"
                   formControlName="notes"
                   placeholder="Detalles sobre requerimientos o términos del cliente..."
-                  class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:outline-none"
                 ></textarea>
               </div>
             </div>
 
-            <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
                 (click)="closeCreateModal()"
-                class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-xs hover:bg-slate-800 transition cursor-pointer"
+                class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 [disabled]="oppForm.invalid || isSaving()"
-                class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-medium transition shadow-sm cursor-pointer"
+                class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold transition shadow-xs cursor-pointer"
               >
                 {{ isSaving() ? 'Guardando...' : 'Crear Oportunidad' }}
               </button>
@@ -392,23 +389,21 @@ import { Customer } from '../../../core/models/customer.model';
       </div>
 
       <!-- Mark as Lost Modal -->
-      <div *ngIf="showLostModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-          <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-            <h3 class="text-base font-bold text-rose-400">Marcar como Perdida</h3>
-            <button (click)="closeLostModal()" class="text-slate-400 hover:text-white transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
+      <div *ngIf="showLostModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-2xs">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md overflow-hidden shadow-xl">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Marcar como Perdida</h3>
+            <button (click)="closeLostModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+              &times;
             </button>
           </div>
 
           <div class="p-6 space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Motivo de Pérdida *</label>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Motivo de Pérdida *</label>
               <select
                 [(ngModel)]="lostReason"
-                class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
               >
                 <option value="">Seleccione un motivo...</option>
                 <option value="Presupuesto insuficiente">Presupuesto insuficiente</option>
@@ -420,20 +415,20 @@ import { Customer } from '../../../core/models/customer.model';
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Notas Adicionales</label>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Notas Adicionales</label>
               <textarea
                 rows="3"
                 [(ngModel)]="lostNotes"
                 placeholder="Observaciones de retroalimentación comercial..."
-                class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
               ></textarea>
             </div>
 
-            <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
                 (click)="closeLostModal()"
-                class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-xs hover:bg-slate-800 transition cursor-pointer"
+                class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer"
               >
                 Cancelar
               </button>
@@ -441,7 +436,7 @@ import { Customer } from '../../../core/models/customer.model';
                 type="button"
                 (click)="confirmMarkLost()"
                 [disabled]="!lostReason"
-                class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-medium transition shadow-sm cursor-pointer"
+                class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-xs font-semibold transition shadow-xs cursor-pointer"
               >
                 Confirmar Pérdida
               </button>
