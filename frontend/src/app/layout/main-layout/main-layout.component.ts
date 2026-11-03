@@ -14,9 +14,7 @@ import { TenantService } from '../../core/services/tenant.service';
       <aside class="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800">
         <!-- Brand Header -->
         <div class="h-16 flex items-center px-6 border-b border-slate-800/80 gap-3">
-          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-extrabold text-white text-sm shadow-xs">
-            X
-          </div>
+          <img src="logo.png" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-slate-950 border border-slate-800 p-0.5" />
           <div>
             <span class="font-bold text-base tracking-tight text-white block">XPERTS CRM</span>
             <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wider block">Enterprise Platform</span>

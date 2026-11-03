@@ -18,9 +18,7 @@ import { AuthService } from '../../../core/services/auth.service';
         <div>
           <!-- Logo & Brand Header -->
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center font-extrabold text-lg text-white shadow-sm">
-              X
-            </div>
+            <img src="logo.png" alt="XPERTS CRM Logo" class="w-11 h-11 rounded-xl object-contain shadow-sm bg-slate-950 border border-slate-800 p-0.5" />
             <div>
               <span class="text-xl font-bold tracking-tight text-white">XPERTS CRM</span>
               <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-widest">Enterprise SaaS Platform</span>
@@ -70,7 +68,7 @@ import { AuthService } from '../../../core/services/auth.service';
         <div class="max-w-md w-full mx-auto bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
           <!-- Mobile Brand Indicator -->
           <div class="lg:hidden flex items-center gap-2.5 mb-8">
-            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white text-base">X</div>
+            <img src="logo.png" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-slate-950 border border-slate-800 p-0.5" />
             <span class="text-lg font-bold text-slate-900 tracking-tight">XPERTS CRM</span>
           </div>
 
