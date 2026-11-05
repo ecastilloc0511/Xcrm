@@ -91,6 +91,16 @@ class ModuleCatalogSeeder extends Seeder
                 'permissions' => ['fiscal.fel.emit', 'fiscal.fel.view'],
             ],
             [
+                'code' => 'INVENTORY',
+                'name' => 'Control de Inventario y Catálogo',
+                'description' => 'Catálogo de productos, existencias multialmacén por sucursal, alertas de stock mínimo y kardex.',
+                'category' => 'inventory',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE'],
+                'permissions' => ['inventory.products.view', 'inventory.products.manage', 'inventory.stock.adjust'],
+            ],
+            [
                 'code' => 'WHATSAPP',
                 'name' => 'Integración WhatsApp Business API',
                 'description' => 'Envío de notificaciones y seguimiento de prospectos directamente en WhatsApp.',

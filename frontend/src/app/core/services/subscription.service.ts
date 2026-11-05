@@ -29,3 +29,4 @@ export class SubscriptionService {
     return this.http.post<{ success: boolean; message: string; data: any }>(`${this.baseUrl}/cancel`, {});
   }
 }
+

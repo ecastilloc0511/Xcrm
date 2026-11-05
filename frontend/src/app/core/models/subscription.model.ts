@@ -39,3 +39,4 @@ export interface SubscriptionUsage {
     customers: QuotaMetric;
   };
 }
+

@@ -64,3 +64,4 @@ class Plan extends Model
         return $this->max_customers === -1;
     }
 }
+

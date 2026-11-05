@@ -65,3 +65,4 @@ class PlanSeeder extends Seeder
         }
     }
 }
+

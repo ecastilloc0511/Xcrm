@@ -11,6 +11,8 @@ use App\Modules\Crm\Controllers\LeadController;
 use App\Modules\Crm\Controllers\OpportunityController;
 use App\Modules\Crm\Controllers\PipelineController;
 use App\Modules\Crm\Controllers\QuoteController;
+use App\Modules\Fiscal\Controllers\InvoiceController;
+use App\Modules\Inventory\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -76,6 +78,23 @@ Route::prefix('v1')->group(function () {
                 Route::post('crm/quotes/{quote}/accept', [QuoteController::class, 'accept']);
                 Route::post('crm/quotes/{quote}/reject', [QuoteController::class, 'reject']);
                 Route::apiResource('crm/quotes', QuoteController::class);
+            });
+
+            // Módulo Fiscal: Facturación Electrónica SAT Guatemala (Gated by FEL_GT)
+            Route::middleware('module.active:FEL_GT')->group(function () {
+                Route::post('fiscal/invoices/{invoice}/certify', [InvoiceController::class, 'certify']);
+                Route::post('fiscal/invoices/{invoice}/annul', [InvoiceController::class, 'annul']);
+                Route::post('fiscal/invoices/from-quote/{quote}', [InvoiceController::class, 'fromQuote']);
+                Route::apiResource('fiscal/invoices', InvoiceController::class);
+            });
+
+            // Módulo Inventario: Catálogo de Productos y Existencias Multialmacén (Gated by INVENTORY)
+            Route::middleware('module.active:INVENTORY')->group(function () {
+                Route::get('inventory/categories', [ProductController::class, 'categories']);
+                Route::post('inventory/categories', [ProductController::class, 'storeCategory']);
+                Route::post('inventory/products/{product}/adjust-stock', [ProductController::class, 'adjustStock']);
+                Route::get('inventory/products/{product}/kardex', [ProductController::class, 'kardex']);
+                Route::apiResource('inventory/products', ProductController::class);
             });
         });
     });

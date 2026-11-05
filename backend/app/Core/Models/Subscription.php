@@ -67,3 +67,4 @@ class Subscription extends Model
         return $this->status === 'trialing';
     }
 }
+

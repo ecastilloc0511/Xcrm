@@ -207,3 +207,4 @@ class SubscriptionManagementTest extends TestCase
         ]);
     }
 }
+

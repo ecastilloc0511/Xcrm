@@ -43,6 +43,15 @@ class PermissionSeeder extends Seeder
             ['code' => 'crm.quotes.view', 'name' => 'Ver cotizaciones', 'module' => 'CRM_QUOTES'],
             ['code' => 'crm.quotes.create', 'name' => 'Crear cotizaciones', 'module' => 'CRM_QUOTES'],
             ['code' => 'crm.activities.manage', 'name' => 'Gestionar tareas y llamadas', 'module' => 'CRM_ACTIVITIES'],
+
+            // Fiscal - SAT FEL
+            ['code' => 'fiscal.fel.view', 'name' => 'Ver facturas SAT', 'module' => 'FEL_GT'],
+            ['code' => 'fiscal.fel.emit', 'name' => 'Emitir y certificar facturas SAT', 'module' => 'FEL_GT'],
+
+            // Inventario & Catálogo de Productos
+            ['code' => 'inventory.products.view', 'name' => 'Ver catálogo de productos e inventario', 'module' => 'INVENTORY'],
+            ['code' => 'inventory.products.manage', 'name' => 'Crear y editar productos', 'module' => 'INVENTORY'],
+            ['code' => 'inventory.stock.adjust', 'name' => 'Ajustar existencias y movimientos de stock', 'module' => 'INVENTORY'],
         ];
 
         foreach ($permissions as $perm) {

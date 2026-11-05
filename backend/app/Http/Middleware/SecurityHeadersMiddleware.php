@@ -38,3 +38,4 @@ class SecurityHeadersMiddleware
         return $response;
     }
 }
+
