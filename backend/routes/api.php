@@ -13,6 +13,7 @@ use App\Modules\Crm\Controllers\PipelineController;
 use App\Modules\Crm\Controllers\QuoteController;
 use App\Modules\Fiscal\Controllers\InvoiceController;
 use App\Modules\Inventory\Controllers\ProductController;
+use App\Modules\Comms\Controllers\WhatsAppController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -95,6 +96,17 @@ Route::prefix('v1')->group(function () {
                 Route::post('inventory/products/{product}/adjust-stock', [ProductController::class, 'adjustStock']);
                 Route::get('inventory/products/{product}/kardex', [ProductController::class, 'kardex']);
                 Route::apiResource('inventory/products', ProductController::class);
+            });
+
+            // Módulo Comunicaciones: Integración WhatsApp Business API (Gated by WHATSAPP)
+            Route::middleware('module.active:WHATSAPP')->group(function () {
+                Route::get('comms/whatsapp/conversations', [WhatsAppController::class, 'conversations']);
+                Route::get('comms/whatsapp/conversations/{conversation}/messages', [WhatsAppController::class, 'messages']);
+                Route::post('comms/whatsapp/send', [WhatsAppController::class, 'send']);
+                Route::post('comms/whatsapp/send-template', [WhatsAppController::class, 'sendTemplate']);
+                Route::get('comms/whatsapp/templates', [WhatsAppController::class, 'templates']);
+                Route::post('comms/whatsapp/templates', [WhatsAppController::class, 'storeTemplate']);
+                Route::post('comms/whatsapp/simulate-inbound', [WhatsAppController::class, 'simulateInbound']);
             });
         });
     });

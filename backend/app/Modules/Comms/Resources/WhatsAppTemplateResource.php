@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Modules\Comms\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class WhatsAppTemplateResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'tenant_id' => $this->tenant_id,
+            'name' => $this->name,
+            'category' => $this->category,
+            'language' => $this->language,
+            'body_text' => $this->body_text,
+            'variables_sample' => $this->variables_sample,
+            'status' => $this->status,
+            'created_at' => $this->created_at?->toISOString(),
+        ];
+    }
+}

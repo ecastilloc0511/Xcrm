@@ -83,3 +83,4 @@ export class InventoryService {
     return this.http.post<{ data: ProductCategory; message: string }>(`${this.baseUrl}/categories`, payload);
   }
 }
+

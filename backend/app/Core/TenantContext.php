@@ -18,6 +18,11 @@ class TenantContext
         return static::$currentTenant;
     }
 
+    public static function getTenant(): ?Tenant
+    {
+        return static::$currentTenant;
+    }
+
     public static function id(): ?string
     {
         return static::$currentTenant?->id;

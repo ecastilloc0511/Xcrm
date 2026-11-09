@@ -82,3 +82,4 @@ export interface AdjustStockDto {
   quantity: number;
   notes?: string;
 }
+
