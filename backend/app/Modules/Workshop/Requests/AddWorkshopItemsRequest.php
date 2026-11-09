@@ -31,3 +31,4 @@ class AddWorkshopItemsRequest extends FormRequest
         ];
     }
 }
+

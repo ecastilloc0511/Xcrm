@@ -79,3 +79,4 @@ class WorkshopOrder extends Model
         return $this->hasMany(WorkshopOrderItem::class, 'order_id');
     }
 }
+

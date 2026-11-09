@@ -86,3 +86,4 @@ class ClinicController extends Controller
         ]);
     }
 }
+

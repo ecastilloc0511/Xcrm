@@ -37,3 +37,4 @@ class MedicalRecord extends Model
         return $this->hasMany(ClinicConsultation::class, 'medical_record_id');
     }
 }
+

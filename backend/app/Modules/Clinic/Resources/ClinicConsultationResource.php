@@ -41,3 +41,4 @@ class ClinicConsultationResource extends JsonResource
         ];
     }
 }
+

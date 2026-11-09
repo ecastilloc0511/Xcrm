@@ -72,3 +72,4 @@ class ClinicConsultation extends Model
         return $this->hasOne(ClinicPrescription::class, 'consultation_id');
     }
 }
+

@@ -33,3 +33,4 @@ class StoreWorkshopAssetRequest extends FormRequest
         ];
     }
 }
+

@@ -64,3 +64,4 @@ export interface ClinicConsultation {
   prescription?: ClinicPrescription | null;
   created_at?: string;
 }
+

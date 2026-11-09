@@ -32,3 +32,4 @@ class StoreMedicalRecordRequest extends FormRequest
         ];
     }
 }
+

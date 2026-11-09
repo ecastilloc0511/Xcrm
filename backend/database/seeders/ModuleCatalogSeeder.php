@@ -170,6 +170,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'CRM_CLIENTS', 'APPOINTMENTS'],
                 'permissions' => ['clinic.records.view', 'clinic.records.manage', 'clinic.consultations.manage'],
             ],
+            [
+                'code' => 'PURCHASES',
+                'name' => 'Compras, Proveedores y Recepción de Mercancía',
+                'description' => 'Directorio de proveedores, órdenes de compra y recepción de inventario multialmacén.',
+                'category' => 'inventory',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'INVENTORY'],
+                'permissions' => ['purchases.orders.manage', 'purchases.suppliers.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

@@ -261,3 +261,4 @@ class WorkshopService
         return sprintf('OT-%s-%04d', $datePrefix, $count);
     }
 }
+

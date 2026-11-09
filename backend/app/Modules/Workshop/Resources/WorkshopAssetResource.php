@@ -24,3 +24,4 @@ class WorkshopAssetResource extends JsonResource
         ];
     }
 }
+

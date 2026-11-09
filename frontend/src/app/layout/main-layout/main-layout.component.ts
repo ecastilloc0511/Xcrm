@@ -160,6 +160,20 @@ import { TenantService } from '../../core/services/tenant.service';
           </a>
 
           <a
+            routerLink="/purchases"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+              <span>Compras & Proveedores</span>
+            </span>
+            <span class="text-[9px] bg-cyan-950/60 text-cyan-400 px-1.5 py-0.5 rounded font-mono font-semibold">OC</span>
+          </a>
+
+          <a
             routerLink="/fiscal/invoices"
             routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
             class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"

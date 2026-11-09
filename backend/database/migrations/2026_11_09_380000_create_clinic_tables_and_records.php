@@ -74,3 +74,4 @@ return new class extends Migration
         Schema::dropIfExists('clinic_medical_records');
     }
 };
+

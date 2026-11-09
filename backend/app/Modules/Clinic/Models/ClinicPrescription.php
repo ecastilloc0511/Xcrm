@@ -32,3 +32,4 @@ class ClinicPrescription extends Model
         return $this->belongsTo(ClinicConsultation::class, 'consultation_id');
     }
 }
+

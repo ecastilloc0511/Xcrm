@@ -654,3 +654,4 @@ export class ClinicComponent implements OnInit {
       });
   }
 }
+

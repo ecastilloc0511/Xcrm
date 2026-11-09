@@ -257,3 +257,4 @@ class ClinicManagementTest extends TestCase
         $attackResponse->assertStatus(422);
     }
 }
+

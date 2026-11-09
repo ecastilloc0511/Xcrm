@@ -42,3 +42,4 @@ class WorkshopAsset extends Model
         return $this->hasMany(WorkshopOrder::class, 'asset_id');
     }
 }
+

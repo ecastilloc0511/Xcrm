@@ -70,3 +70,4 @@ export class ClinicService {
     return this.http.post<{ message: string; data: ClinicConsultation }>(`${this.baseUrl}/consultations`, dto);
   }
 }
+

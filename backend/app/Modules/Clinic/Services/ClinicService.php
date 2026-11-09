@@ -147,3 +147,4 @@ class ClinicService
         return sprintf('RX-%s-%04d', $datePrefix, $count);
     }
 }
+

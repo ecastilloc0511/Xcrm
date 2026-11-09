@@ -23,3 +23,4 @@ class UpdateWorkshopStatusRequest extends FormRequest
         ];
     }
 }
+

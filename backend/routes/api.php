@@ -20,6 +20,7 @@ use App\Modules\Appointments\Controllers\AppointmentController;
 use App\Modules\Restaurant\Controllers\RestaurantController;
 use App\Modules\Workshop\Controllers\WorkshopController;
 use App\Modules\Clinic\Controllers\ClinicController;
+use App\Modules\Purchases\Controllers\PurchaseController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -170,6 +171,17 @@ Route::prefix('v1')->group(function () {
                 Route::get('clinic/consultations/{consultation}', [ClinicController::class, 'showConsultation']);
                 Route::post('clinic/records', [ClinicController::class, 'storeRecord']);
                 Route::get('clinic/records/{customer}', [ClinicController::class, 'showRecord']);
+            });
+
+            // Módulo Compras, Proveedores y Recepción de Mercancía (Gated by PURCHASES)
+            Route::middleware('module.active:PURCHASES')->group(function () {
+                Route::get('purchases/suppliers', [PurchaseController::class, 'indexSuppliers']);
+                Route::post('purchases/suppliers', [PurchaseController::class, 'storeSupplier']);
+                Route::get('purchases/orders', [PurchaseController::class, 'indexOrders']);
+                Route::post('purchases/orders', [PurchaseController::class, 'storeOrder']);
+                Route::get('purchases/orders/{order}', [PurchaseController::class, 'showOrder']);
+                Route::post('purchases/orders/{order}/approve', [PurchaseController::class, 'approveOrder']);
+                Route::post('purchases/orders/{order}/receive', [PurchaseController::class, 'receiveOrder']);
             });
         });
     });

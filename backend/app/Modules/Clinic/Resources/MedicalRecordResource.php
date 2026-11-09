@@ -26,3 +26,4 @@ class MedicalRecordResource extends JsonResource
         ];
     }
 }
+

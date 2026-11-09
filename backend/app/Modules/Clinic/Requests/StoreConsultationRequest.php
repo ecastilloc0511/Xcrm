@@ -55,3 +55,4 @@ class StoreConsultationRequest extends FormRequest
         ];
     }
 }
+

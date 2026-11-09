@@ -18,6 +18,7 @@ import { AppointmentsComponent } from './features/appointments/appointments.comp
 import { RestaurantComponent } from './features/restaurant/restaurant.component';
 import { WorkshopComponent } from './features/workshop/workshop.component';
 import { ClinicComponent } from './features/clinic/clinic.component';
+import { PurchasesComponent } from './features/purchases/purchases.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -45,6 +46,7 @@ export const routes: Routes = [
       { path: 'restaurant', component: RestaurantComponent },
       { path: 'workshop', component: WorkshopComponent },
       { path: 'clinic', component: ClinicComponent },
+      { path: 'purchases', component: PurchasesComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

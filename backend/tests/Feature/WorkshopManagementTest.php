@@ -346,3 +346,4 @@ class WorkshopManagementTest extends TestCase
         $attackResponse->assertStatus(422);
     }
 }
+

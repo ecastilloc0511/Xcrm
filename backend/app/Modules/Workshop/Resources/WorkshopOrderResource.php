@@ -51,3 +51,4 @@ class WorkshopOrderResource extends JsonResource
         ];
     }
 }
+
