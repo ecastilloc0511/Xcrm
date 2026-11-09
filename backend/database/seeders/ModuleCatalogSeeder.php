@@ -140,6 +140,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'CRM_CLIENTS'],
                 'permissions' => ['appointments.view', 'appointments.manage'],
             ],
+            [
+                'code' => 'RESTAURANT',
+                'name' => 'Restaurantes, Mesas y Comandas',
+                'description' => 'Control de salones, comanderas de cocina/bar, cuentas abiertas y liquidación con propina.',
+                'category' => 'hospitality',
+                'tier_minimum' => 'enterprise',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'INVENTORY'],
+                'permissions' => ['restaurant.tables.manage', 'restaurant.orders.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

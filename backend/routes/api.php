@@ -17,6 +17,7 @@ use App\Modules\Comms\Controllers\WhatsAppController;
 use App\Modules\Ai\Controllers\AiController;
 use App\Modules\Pos\Controllers\PosController;
 use App\Modules\Appointments\Controllers\AppointmentController;
+use App\Modules\Restaurant\Controllers\RestaurantController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -137,6 +138,16 @@ Route::prefix('v1')->group(function () {
                 Route::get('appointments/{appointment}', [AppointmentController::class, 'show']);
                 Route::post('appointments/{appointment}/status', [AppointmentController::class, 'updateStatus']);
                 Route::post('appointments/{appointment}/send-reminder', [AppointmentController::class, 'sendReminder']);
+            });
+
+            // Módulo Gastronomía: Restaurante, Mesas y Comandas (Gated by RESTAURANT)
+            Route::middleware('module.active:RESTAURANT')->group(function () {
+                Route::get('restaurant/tables', [RestaurantController::class, 'indexTables']);
+                Route::post('restaurant/tables', [RestaurantController::class, 'storeTable']);
+                Route::post('restaurant/orders/open', [RestaurantController::class, 'openOrder']);
+                Route::post('restaurant/orders/{order}/items', [RestaurantController::class, 'addItems']);
+                Route::post('restaurant/items/{item}/kitchen-status', [RestaurantController::class, 'updateKitchenStatus']);
+                Route::post('restaurant/orders/{order}/bill', [RestaurantController::class, 'billOrder']);
             });
         });
     });

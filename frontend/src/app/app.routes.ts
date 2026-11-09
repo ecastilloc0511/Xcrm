@@ -15,6 +15,7 @@ import { WhatsAppComponent } from './features/comms/whatsapp/whatsapp.component'
 import { AiChatComponent } from './features/ai/ai-chat/ai-chat.component';
 import { PosTerminalComponent } from './features/pos/terminal/pos-terminal.component';
 import { AppointmentsComponent } from './features/appointments/appointments.component';
+import { RestaurantComponent } from './features/restaurant/restaurant.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -39,6 +40,7 @@ export const routes: Routes = [
       { path: 'ai/agent', component: AiChatComponent },
       { path: 'pos/terminal', component: PosTerminalComponent },
       { path: 'appointments', component: AppointmentsComponent },
+      { path: 'restaurant', component: RestaurantComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
