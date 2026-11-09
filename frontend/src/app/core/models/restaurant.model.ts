@@ -45,3 +45,4 @@ export interface RestaurantTable {
   created_at?: string;
   updated_at?: string;
 }
+

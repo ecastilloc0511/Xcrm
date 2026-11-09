@@ -20,3 +20,4 @@ class UpdateAppointmentStatusRequest extends FormRequest
         ];
     }
 }
+

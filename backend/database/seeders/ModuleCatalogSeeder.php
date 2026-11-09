@@ -150,6 +150,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'INVENTORY'],
                 'permissions' => ['restaurant.tables.manage', 'restaurant.orders.manage'],
             ],
+            [
+                'code' => 'WORKSHOP',
+                'name' => 'Taller Mecánico y Órdenes de Servicio',
+                'description' => 'Recepción de vehículos/equipos, diagnóstico técnico, presupuesto de mano de obra y repuestos.',
+                'category' => 'operations',
+                'tier_minimum' => 'enterprise',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'CRM_CLIENTS', 'INVENTORY'],
+                'permissions' => ['workshop.orders.view', 'workshop.orders.manage', 'workshop.assets.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

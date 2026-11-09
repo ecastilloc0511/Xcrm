@@ -34,3 +34,4 @@ export interface CreateAppointmentDto {
   price?: number;
   notes?: string;
 }
+

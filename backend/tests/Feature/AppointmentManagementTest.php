@@ -202,3 +202,4 @@ class AppointmentManagementTest extends TestCase
             ]);
     }
 }
+

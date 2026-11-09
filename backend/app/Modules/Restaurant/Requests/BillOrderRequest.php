@@ -19,3 +19,4 @@ class BillOrderRequest extends FormRequest
         ];
     }
 }
+

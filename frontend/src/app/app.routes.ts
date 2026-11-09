@@ -16,6 +16,7 @@ import { AiChatComponent } from './features/ai/ai-chat/ai-chat.component';
 import { PosTerminalComponent } from './features/pos/terminal/pos-terminal.component';
 import { AppointmentsComponent } from './features/appointments/appointments.component';
 import { RestaurantComponent } from './features/restaurant/restaurant.component';
+import { WorkshopComponent } from './features/workshop/workshop.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -41,6 +42,7 @@ export const routes: Routes = [
       { path: 'pos/terminal', component: PosTerminalComponent },
       { path: 'appointments', component: AppointmentsComponent },
       { path: 'restaurant', component: RestaurantComponent },
+      { path: 'workshop', component: WorkshopComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

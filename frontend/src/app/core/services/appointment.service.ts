@@ -52,3 +52,4 @@ export class AppointmentService {
     return this.http.post<{ success: boolean; message: string }>(`${this.baseUrl}/${id}/send-reminder`, {});
   }
 }
+

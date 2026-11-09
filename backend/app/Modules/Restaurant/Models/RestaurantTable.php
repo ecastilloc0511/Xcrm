@@ -46,3 +46,4 @@ class RestaurantTable extends Model
         return $this->hasOne(RestaurantOrder::class, 'table_id')->whereIn('status', ['open', 'in_kitchen'])->latestOfMany();
     }
 }
+

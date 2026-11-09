@@ -64,3 +64,4 @@ export class RestaurantService {
     return this.http.post<{ message: string; data: RestaurantOrder }>(`${this.baseUrl}/orders/${orderId}/bill`, dto);
   }
 }
+

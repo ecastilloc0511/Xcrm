@@ -123,3 +123,4 @@ class AppointmentController extends Controller
         ]);
     }
 }
+

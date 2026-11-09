@@ -23,3 +23,4 @@ class RestaurantTableResource extends JsonResource
         ];
     }
 }
+

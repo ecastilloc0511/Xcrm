@@ -18,6 +18,7 @@ use App\Modules\Ai\Controllers\AiController;
 use App\Modules\Pos\Controllers\PosController;
 use App\Modules\Appointments\Controllers\AppointmentController;
 use App\Modules\Restaurant\Controllers\RestaurantController;
+use App\Modules\Workshop\Controllers\WorkshopController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -148,6 +149,17 @@ Route::prefix('v1')->group(function () {
                 Route::post('restaurant/orders/{order}/items', [RestaurantController::class, 'addItems']);
                 Route::post('restaurant/items/{item}/kitchen-status', [RestaurantController::class, 'updateKitchenStatus']);
                 Route::post('restaurant/orders/{order}/bill', [RestaurantController::class, 'billOrder']);
+            });
+
+            // Módulo Taller Mecánico, Reparaciones y Órdenes de Trabajo (Gated by WORKSHOP)
+            Route::middleware('module.active:WORKSHOP')->group(function () {
+                Route::get('workshop/orders', [WorkshopController::class, 'indexOrders']);
+                Route::post('workshop/orders', [WorkshopController::class, 'storeOrder']);
+                Route::get('workshop/orders/{order}', [WorkshopController::class, 'showOrder']);
+                Route::post('workshop/orders/{order}/items', [WorkshopController::class, 'addItems']);
+                Route::post('workshop/orders/{order}/status', [WorkshopController::class, 'updateStatus']);
+                Route::post('workshop/assets', [WorkshopController::class, 'storeAsset']);
+                Route::get('workshop/customers/{customer}/assets', [WorkshopController::class, 'customerAssets']);
             });
         });
     });

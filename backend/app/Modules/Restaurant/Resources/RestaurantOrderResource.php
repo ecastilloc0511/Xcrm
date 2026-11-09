@@ -45,3 +45,4 @@ class RestaurantOrderResource extends JsonResource
         ];
     }
 }
+
