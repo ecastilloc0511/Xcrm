@@ -82,3 +82,4 @@ return new class extends Migration
         Schema::dropIfExists('pos_cash_shifts');
     }
 };
+

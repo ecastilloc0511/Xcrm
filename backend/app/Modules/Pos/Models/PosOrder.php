@@ -75,3 +75,4 @@ class PosOrder extends Model
         return $this->hasMany(PosOrderItem::class, 'pos_order_id');
     }
 }
+

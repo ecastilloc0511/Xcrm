@@ -54,3 +54,4 @@ class PosCashShift extends Model
         return $this->hasMany(PosOrder::class, 'shift_id');
     }
 }
+

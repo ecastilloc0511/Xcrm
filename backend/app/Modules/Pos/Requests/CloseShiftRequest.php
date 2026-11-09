@@ -20,3 +20,4 @@ class CloseShiftRequest extends FormRequest
         ];
     }
 }
+

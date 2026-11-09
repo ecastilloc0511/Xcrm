@@ -42,3 +42,4 @@ class PosOrderResource extends JsonResource
         ];
     }
 }
+

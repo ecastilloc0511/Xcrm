@@ -16,6 +16,7 @@ use App\Modules\Inventory\Controllers\ProductController;
 use App\Modules\Comms\Controllers\WhatsAppController;
 use App\Modules\Ai\Controllers\AiController;
 use App\Modules\Pos\Controllers\PosController;
+use App\Modules\Appointments\Controllers\AppointmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -127,6 +128,15 @@ Route::prefix('v1')->group(function () {
                 Route::get('pos/orders', [PosController::class, 'orders']);
                 Route::get('pos/orders/{order}', [PosController::class, 'show']);
                 Route::post('pos/checkout', [PosController::class, 'checkout']);
+            });
+
+            // Módulo Operaciones: Agenda y Citas Especializadas (Gated by APPOINTMENTS)
+            Route::middleware('module.active:APPOINTMENTS')->group(function () {
+                Route::get('appointments', [AppointmentController::class, 'index']);
+                Route::post('appointments', [AppointmentController::class, 'store']);
+                Route::get('appointments/{appointment}', [AppointmentController::class, 'show']);
+                Route::post('appointments/{appointment}/status', [AppointmentController::class, 'updateStatus']);
+                Route::post('appointments/{appointment}/send-reminder', [AppointmentController::class, 'sendReminder']);
             });
         });
     });

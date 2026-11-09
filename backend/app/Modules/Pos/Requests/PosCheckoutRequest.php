@@ -43,3 +43,4 @@ class PosCheckoutRequest extends FormRequest
         ];
     }
 }
+

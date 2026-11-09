@@ -140,3 +140,4 @@ class PosController extends Controller
             ->setStatusCode(201);
     }
 }
+

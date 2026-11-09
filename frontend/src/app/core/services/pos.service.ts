@@ -54,3 +54,4 @@ export class PosService {
     return this.http.get<{ data: PosOrder }>(`${this.baseUrl}/orders/${id}`);
   }
 }
+

@@ -238,3 +238,4 @@ class PosManagementTest extends TestCase
             ]);
     }
 }
+

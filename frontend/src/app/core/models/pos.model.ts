@@ -78,3 +78,4 @@ export interface CloseShiftDto {
   closing_counted_amount: number;
   notes?: string;
 }
+

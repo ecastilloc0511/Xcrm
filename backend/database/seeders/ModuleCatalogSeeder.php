@@ -130,6 +130,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'INVENTORY'],
                 'permissions' => ['pos.terminal.use', 'pos.shifts.manage'],
             ],
+            [
+                'code' => 'APPOINTMENTS',
+                'name' => 'Agenda, Citas y Turnos Especializados',
+                'description' => 'Control de reservas para barberías, clínicas y servicios con recordatorios por WhatsApp.',
+                'category' => 'operations',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'CRM_CLIENTS'],
+                'permissions' => ['appointments.view', 'appointments.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

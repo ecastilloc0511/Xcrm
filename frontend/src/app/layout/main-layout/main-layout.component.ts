@@ -173,6 +173,10 @@ import { TenantService } from '../../core/services/tenant.service';
             <span class="text-[9px] bg-[#102A43] text-[#38BDF8] px-1.5 py-0.5 rounded font-mono font-semibold">DTE</span>
           </a>
 
+          <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
+            Operaciones & Verticales
+          </div>
+
           <a
             routerLink="/pos/terminal"
             routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
@@ -185,6 +189,20 @@ import { TenantService } from '../../core/services/tenant.service';
               <span>Punto de Venta (POS)</span>
             </span>
             <span class="text-[9px] bg-[#102A43] text-[#38BDF8] px-1.5 py-0.5 rounded font-mono font-semibold">Caja</span>
+          </a>
+
+          <a
+            routerLink="/appointments"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-[#38BDF8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <span>Agenda & Citas</span>
+            </span>
+            <span class="text-[9px] bg-[#0E3A52] text-[#38BDF8] px-1.5 py-0.5 rounded font-mono font-semibold">Turnos</span>
           </a>
 
           <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
