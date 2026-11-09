@@ -17,6 +17,7 @@ import { PosTerminalComponent } from './features/pos/terminal/pos-terminal.compo
 import { AppointmentsComponent } from './features/appointments/appointments.component';
 import { RestaurantComponent } from './features/restaurant/restaurant.component';
 import { WorkshopComponent } from './features/workshop/workshop.component';
+import { ClinicComponent } from './features/clinic/clinic.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -43,6 +44,7 @@ export const routes: Routes = [
       { path: 'appointments', component: AppointmentsComponent },
       { path: 'restaurant', component: RestaurantComponent },
       { path: 'workshop', component: WorkshopComponent },
+      { path: 'clinic', component: ClinicComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

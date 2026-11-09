@@ -19,6 +19,7 @@ use App\Modules\Pos\Controllers\PosController;
 use App\Modules\Appointments\Controllers\AppointmentController;
 use App\Modules\Restaurant\Controllers\RestaurantController;
 use App\Modules\Workshop\Controllers\WorkshopController;
+use App\Modules\Clinic\Controllers\ClinicController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -160,6 +161,15 @@ Route::prefix('v1')->group(function () {
                 Route::post('workshop/orders/{order}/status', [WorkshopController::class, 'updateStatus']);
                 Route::post('workshop/assets', [WorkshopController::class, 'storeAsset']);
                 Route::get('workshop/customers/{customer}/assets', [WorkshopController::class, 'customerAssets']);
+            });
+
+            // Módulo Clínicas, Expedientes Médicos y Recetas Digitales (Gated by CLINIC)
+            Route::middleware('module.active:CLINIC')->group(function () {
+                Route::get('clinic/consultations', [ClinicController::class, 'indexConsultations']);
+                Route::post('clinic/consultations', [ClinicController::class, 'storeConsultation']);
+                Route::get('clinic/consultations/{consultation}', [ClinicController::class, 'showConsultation']);
+                Route::post('clinic/records', [ClinicController::class, 'storeRecord']);
+                Route::get('clinic/records/{customer}', [ClinicController::class, 'showRecord']);
             });
         });
     });

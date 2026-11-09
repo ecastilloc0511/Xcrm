@@ -160,6 +160,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'CRM_CLIENTS', 'INVENTORY'],
                 'permissions' => ['workshop.orders.view', 'workshop.orders.manage', 'workshop.assets.manage'],
             ],
+            [
+                'code' => 'CLINIC',
+                'name' => 'Clínicas, Expedientes Médicos y Recetas Digitales',
+                'description' => 'Gestión integral de expedientes clínicos, consultas médicas, signos vitales y prescripciones digitales.',
+                'category' => 'health',
+                'tier_minimum' => 'enterprise',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'CRM_CLIENTS', 'APPOINTMENTS'],
+                'permissions' => ['clinic.records.view', 'clinic.records.manage', 'clinic.consultations.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {
