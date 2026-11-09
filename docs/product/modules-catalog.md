@@ -4,25 +4,26 @@
 
 | Código | Nombre | Dependencias | Plan Mínimo | Estado |
 | :--- | :--- | :--- | :---: | :---: |
-| **`CORE`** | Núcleo SaaS (Tenants, Usuarios, Roles, Sucursales, Auditoría) | Ninguna | Base | Planificado (Fase 1) |
-| **`CRM_CLIENTS`** | Clientes, Contactos y Organizaciones | `CORE` | Starter | Planificado (Fase 4) |
-| **`CRM_LEADS`** | Prospectos y Calificación Comercial | `CORE`, `CRM_CLIENTS` | Starter | Planificado (Fase 4) |
-| **`CRM_PIPELINES`**| Embudos de Venta y Etapas Configurables | `CORE` | Starter | Planificado (Fase 4) |
-| **`CRM_OPPORTUNITIES`**| Oportunidades Comerciales | `CRM_PIPELINES`, `CRM_CLIENTS` | Starter | Planificado (Fase 4) |
-| **`CRM_ACTIVITIES`** | Tareas, Llamadas, Reuniones y Seguimientos | `CORE`, `CRM_CLIENTS` | Starter | Planificado (Fase 4) |
-| **`CRM_QUOTES`** | Cotizaciones y Emisión de Propuestas | `CRM_OPPORTUNITIES` | Pro | Planificado (Fase 4) |
+| **`CORE`** | Núcleo SaaS (Tenants, Usuarios, Roles, Sucursales, Auditoría) | Ninguna | Base | **Producción / Completado** |
+| **`CRM_CLIENTS`** | Clientes, Contactos y Organizaciones | `CORE` | Starter | **Producción / Completado** |
+| **`CRM_LEADS`** | Prospectos y Calificación Comercial BANT | `CORE`, `CRM_CLIENTS` | Starter | **Producción / Completado** |
+| **`CRM_PIPELINES`**| Embudos de Venta y Etapas Configurables | `CORE` | Starter | **Producción / Completado** |
+| **`CRM_OPPORTUNITIES`**| Oportunidades Comerciales (Deals) | `CRM_PIPELINES`, `CRM_CLIENTS` | Starter | **Producción / Completado** |
+| **`CRM_ACTIVITIES`** | Tareas, Llamadas, Reuniones y Seguimientos | `CORE`, `CRM_CLIENTS` | Starter | **Producción / Completado** |
+| **`CRM_QUOTES`** | Cotizaciones y Emisión de Propuestas en Quetzales | `CRM_OPPORTUNITIES`, `CRM_CLIENTS` | Pro | **Producción / Completado** |
 
 ---
 
-## Módulos Empresariales y Especializados (Fases Posteriores)
+## Módulos Empresariales y Especializados (Fases 5 a 8)
 
-| Código | Nombre | Categoría | Plan Mínimo |
-| :--- | :--- | :--- | :---: |
-| **`INVENTORY`** | Control de Stock y Almacenes | Operaciones | Pro |
-| **`POS`** | Punto de Venta | Ventas | Pro |
-| **`PURCHASES`** | Compras y Proveedores | Operaciones | Enterprise |
-| **`FINANCE`** | Finanzas, Cuentas por Cobrar / Pagar | Administración | Enterprise |
-| **`FEL_GT`** | Facturación Electrónica en Línea (SAT Guatemala) | Fiscal | Pro |
-| **`WHATSAPP`** | Integración y Notificaciones vía WhatsApp API | Comunicaciones | Pro |
-| **`AI_AGENT`** | Asistente de IA para Ventas y Resúmenes | Inteligencia Artificial| Enterprise |
-
+| Código | Nombre | Categoría | Plan Mínimo | Dependencias | Estado |
+| :--- | :--- | :--- | :---: | :--- | :---: |
+| **`INVENTORY`** | Inventario Multialmacén, Existencias por Sucursal y Kardex | Operaciones | Pro | `CORE` | **Producción / Completado** |
+| **`FEL_GT`** | Facturación Electrónica SAT Guatemala (XML GTDocumento v0.2.0) | Fiscal | Pro | `CORE` | **Producción / Completado** |
+| **`WHATSAPP`** | WhatsApp Cloud API, Bandeja Omnicanal y Plantillas HSM | Comunicaciones | Pro | `CORE`, `CRM_CLIENTS` | **Producción / Completado** |
+| **`AI_AGENT`** | Agente Comercial Autónomo, Calificación BANT y Cuotas | Inteligencia Artificial | Enterprise | `CORE` | **Producción / Completado** |
+| **`POS`** | Punto de Venta Táctil, Arqueo de Caja Chica y Descuento Stock | Operaciones | Pro | `CORE`, `INVENTORY` | **Producción / Completado** |
+| **`APPOINTMENTS`** | Agenda, Citas Especializadas, Detección de Solapamiento y Turnos | Operaciones | Pro | `CORE`, `CRM_CLIENTS` | **Producción / Completado** |
+| **`RESTAURANT`** | Salón, Plano de Mesas, Comandas KDS y Cobro con Propina | Hospitalidad | Enterprise | `CORE`, `INVENTORY` | **Producción / Completado** |
+| **`WORKSHOP`** | Taller Mecánico, Reparaciones, Activos del Cliente y OTs | Operaciones | Enterprise | `CORE`, `CRM_CLIENTS`, `INVENTORY` | **Producción / Completado** |
+| **`CLINIC`** | Clínicas, Expediente Electrónico, Signos Vitales y Recetas Digitales | Salud | Enterprise | `CORE`, `CRM_CLIENTS`, `APPOINTMENTS` | **Producción / Completado** |
