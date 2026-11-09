@@ -49,3 +49,4 @@ export interface AiChatResponse {
     remaining: number;
   };
 }
+

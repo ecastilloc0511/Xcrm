@@ -21,3 +21,4 @@ class AiMessageResource extends JsonResource
         ];
     }
 }
+

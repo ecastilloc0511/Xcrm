@@ -25,3 +25,4 @@ class AiTenantQuota extends Model
         'reset_date' => 'date',
     ];
 }
+

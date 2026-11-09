@@ -222,3 +222,4 @@ class AiAgentService
             "- **Próxima acción**: Agendar llamada de seguimiento y registrar la actividad en el módulo CRM para mantener visibilidad del pipeline.";
     }
 }
+

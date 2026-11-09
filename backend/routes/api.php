@@ -15,6 +15,7 @@ use App\Modules\Fiscal\Controllers\InvoiceController;
 use App\Modules\Inventory\Controllers\ProductController;
 use App\Modules\Comms\Controllers\WhatsAppController;
 use App\Modules\Ai\Controllers\AiController;
+use App\Modules\Pos\Controllers\PosController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -116,6 +117,16 @@ Route::prefix('v1')->group(function () {
                 Route::get('ai/conversations', [AiController::class, 'conversations']);
                 Route::get('ai/conversations/{conversation}/messages', [AiController::class, 'messages']);
                 Route::get('ai/usage', [AiController::class, 'usage']);
+            });
+
+            // Módulo Punto de Venta: POS y Turnos de Caja (Gated by POS)
+            Route::middleware('module.active:POS')->group(function () {
+                Route::get('pos/active-shift', [PosController::class, 'activeShift']);
+                Route::post('pos/open-shift', [PosController::class, 'openShift']);
+                Route::post('pos/close-shift', [PosController::class, 'closeShift']);
+                Route::get('pos/orders', [PosController::class, 'orders']);
+                Route::get('pos/orders/{order}', [PosController::class, 'show']);
+                Route::post('pos/checkout', [PosController::class, 'checkout']);
             });
         });
     });

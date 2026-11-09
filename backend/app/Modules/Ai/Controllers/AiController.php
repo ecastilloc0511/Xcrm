@@ -88,3 +88,4 @@ class AiController extends Controller
         ]);
     }
 }
+

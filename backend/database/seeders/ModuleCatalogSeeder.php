@@ -120,6 +120,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE'],
                 'permissions' => ['ai.agent.use'],
             ],
+            [
+                'code' => 'POS',
+                'name' => 'Punto de Venta y Control de Caja',
+                'description' => 'Terminal de punto de venta táctil, turnos de arqueo de caja y facturación rápida en mostrador.',
+                'category' => 'pos',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE', 'INVENTORY'],
+                'permissions' => ['pos.terminal.use', 'pos.shifts.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

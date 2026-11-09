@@ -22,3 +22,4 @@ class AiChatRequest extends FormRequest
         ];
     }
 }
+

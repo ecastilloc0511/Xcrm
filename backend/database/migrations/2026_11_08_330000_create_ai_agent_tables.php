@@ -62,3 +62,4 @@ return new class extends Migration
         Schema::dropIfExists('ai_tenant_quotas');
     }
 };
+

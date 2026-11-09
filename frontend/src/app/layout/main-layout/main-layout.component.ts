@@ -173,6 +173,20 @@ import { TenantService } from '../../core/services/tenant.service';
             <span class="text-[9px] bg-[#102A43] text-[#38BDF8] px-1.5 py-0.5 rounded font-mono font-semibold">DTE</span>
           </a>
 
+          <a
+            routerLink="/pos/terminal"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+              <span>Punto de Venta (POS)</span>
+            </span>
+            <span class="text-[9px] bg-[#102A43] text-[#38BDF8] px-1.5 py-0.5 rounded font-mono font-semibold">Caja</span>
+          </a>
+
           <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
             Comunicaciones & Canales
           </div>
