@@ -190,6 +190,24 @@ import { TenantService } from '../../core/services/tenant.service';
             </span>
             <span class="text-[9px] bg-[#0A2E1D] text-[#34D399] px-1.5 py-0.5 rounded font-mono font-semibold">API</span>
           </a>
+
+          <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
+            Inteligencia Artificial
+          </div>
+
+          <a
+            routerLink="/ai/agent"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-[#C084FC]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <span>Copilot Comercial (AI)</span>
+            </span>
+            <span class="text-[9px] bg-[#2A1838] text-[#D8B4FE] px-1.5 py-0.5 rounded font-mono font-semibold">BANT</span>
+          </a>
         </nav>
 
         <!-- User Profile Footer -->

@@ -12,6 +12,7 @@ import { QuotesComponent } from './features/crm/quotes/quotes.component';
 import { InvoicesComponent } from './features/fiscal/invoices/invoices.component';
 import { ProductsComponent } from './features/inventory/products/products.component';
 import { WhatsAppComponent } from './features/comms/whatsapp/whatsapp.component';
+import { AiChatComponent } from './features/ai/ai-chat/ai-chat.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -33,6 +34,7 @@ export const routes: Routes = [
       { path: 'fiscal/invoices', component: InvoicesComponent },
       { path: 'inventory/products', component: ProductsComponent },
       { path: 'comms/whatsapp', component: WhatsAppComponent },
+      { path: 'ai/agent', component: AiChatComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

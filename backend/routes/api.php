@@ -14,6 +14,7 @@ use App\Modules\Crm\Controllers\QuoteController;
 use App\Modules\Fiscal\Controllers\InvoiceController;
 use App\Modules\Inventory\Controllers\ProductController;
 use App\Modules\Comms\Controllers\WhatsAppController;
+use App\Modules\Ai\Controllers\AiController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -107,6 +108,14 @@ Route::prefix('v1')->group(function () {
                 Route::get('comms/whatsapp/templates', [WhatsAppController::class, 'templates']);
                 Route::post('comms/whatsapp/templates', [WhatsAppController::class, 'storeTemplate']);
                 Route::post('comms/whatsapp/simulate-inbound', [WhatsAppController::class, 'simulateInbound']);
+            });
+
+            // Módulo Inteligencia Artificial: Agente Comercial Autónomo (Gated by AI_AGENT)
+            Route::middleware('module.active:AI_AGENT')->group(function () {
+                Route::post('ai/chat', [AiController::class, 'chat']);
+                Route::get('ai/conversations', [AiController::class, 'conversations']);
+                Route::get('ai/conversations/{conversation}/messages', [AiController::class, 'messages']);
+                Route::get('ai/usage', [AiController::class, 'usage']);
             });
         });
     });
