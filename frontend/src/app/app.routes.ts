@@ -22,6 +22,7 @@ import { PurchasesComponent } from './features/purchases/purchases.component';
 import { FinanceComponent } from './features/finance/finance.component';
 import { HRComponent } from './features/hr/hr.component';
 import { IntegrationHubComponent } from './features/integrations/integration-hub.component';
+import { BrandingComponent } from './features/branding/branding.component';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 
@@ -36,6 +37,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'branches', component: BranchesComponent },
       { path: 'modules', component: ModulesComponent },
+      { path: 'branding', component: BrandingComponent },
       { path: 'crm/customers', component: CustomersComponent },
       { path: 'crm/leads', component: LeadsComponent },
       { path: 'crm/opportunities', component: OpportunitiesComponent },

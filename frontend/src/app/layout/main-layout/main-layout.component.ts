@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { TenantService } from '../../core/services/tenant.service';
+import { BrandingService } from '../../core/services/branding.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -11,13 +12,22 @@ import { TenantService } from '../../core/services/tenant.service';
   template: `
     <div class="min-h-screen bg-slate-50 text-slate-800 flex flex-col md:flex-row font-sans">
       <!-- Sidebar -->
-      <aside class="w-full md:w-64 bg-[#0A1024] text-[#B8C2DA] flex flex-col shrink-0 border-r border-[#172347]">
+      <aside
+        class="w-full md:w-64 text-[#B8C2DA] flex flex-col shrink-0 border-r border-[#172347] transition-colors"
+        [style.backgroundColor]="brandingService.currentBranding()?.sidebar_color || '#0A1024'"
+      >
         <!-- Brand Header -->
         <div class="h-16 flex items-center px-6 border-b border-[#172347] gap-3">
-          <img src="logo-symbol.svg" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs" />
+          @if (brandingService.currentBranding()?.logo_url) {
+            <img [src]="brandingService.currentBranding()?.logo_url" alt="Logo Empresa" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-white p-0.5" />
+          } @else {
+            <img src="logo-symbol.svg" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs" />
+          }
           <div>
             <div class="flex items-center gap-1 leading-none">
-              <span class="font-black text-base tracking-tight text-white font-sans">XPERTS</span>
+              <span class="font-black text-base tracking-tight text-white font-sans">
+                {{ tenantService.currentTenant()?.commercial_name ? (tenantService.currentTenant()?.commercial_name | slice:0:10) : 'XPERTS' }}
+              </span>
               <span class="font-black text-base tracking-tight text-[#2B7BFF]">CRM</span>
             </div>
             <span class="text-[9px] text-[#8C9BBF] font-semibold uppercase tracking-wider block mt-1">Enterprise Platform</span>
@@ -80,6 +90,20 @@ import { TenantService } from '../../core/services/tenant.service';
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
             </svg>
             <span>Módulos & Suscripción</span>
+          </a>
+
+          <a
+            routerLink="/branding"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+              </svg>
+              <span>Identidad & Marca</span>
+            </span>
+            <span class="text-[9px] bg-pink-950/60 text-pink-300 px-1.5 py-0.5 rounded font-mono font-semibold">CSS</span>
           </a>
 
           <a
@@ -400,7 +424,16 @@ import { TenantService } from '../../core/services/tenant.service';
     </div>
   `,
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnInit {
   readonly authService = inject(AuthService);
   readonly tenantService = inject(TenantService);
+  readonly brandingService = inject(BrandingService);
+
+  ngOnInit(): void {
+    if (this.authService.isAuthenticated()) {
+      this.brandingService.getBranding().subscribe({
+        error: () => {},
+      });
+    }
+  }
 }

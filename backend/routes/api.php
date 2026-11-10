@@ -24,11 +24,15 @@ use App\Modules\Purchases\Controllers\PurchaseController;
 use App\Modules\Finance\Controllers\FinanceController;
 use App\Modules\HR\Controllers\HRController;
 use App\Modules\Integrations\Controllers\IntegrationController;
+use App\Core\Controllers\TenantBrandingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // Rutas públicas de autenticación (Rate-limited: 6 intentos por minuto para prevenir fuerza bruta)
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
+
+    // Branding público por empresa (para logins dinámicos, widgets web externos y cotizaciones públicas)
+    Route::get('/branding/public/{identifier}', [TenantBrandingController::class, 'publicBranding']);
 
     // Webhook público para proveedores externos
     Route::post('/integrations/webhooks/{provider}', [IntegrationController::class, 'webhook']);
@@ -223,6 +227,12 @@ Route::prefix('v1')->group(function () {
             Route::post('integrations/connections', [IntegrationController::class, 'connect']);
             Route::post('integrations/connections/{id}/test', [IntegrationController::class, 'test']);
             Route::delete('integrations/connections/{id}', [IntegrationController::class, 'disconnect']);
+
+            // Tenant Branding Engine (Identidad visual, logotipo, colores y temas)
+            Route::get('branding', [TenantBrandingController::class, 'show']);
+            Route::put('branding', [TenantBrandingController::class, 'update']);
+            Route::post('branding/assets', [TenantBrandingController::class, 'uploadAsset']);
+            Route::post('branding/reset', [TenantBrandingController::class, 'reset']);
         });
     });
 });

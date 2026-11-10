@@ -83,6 +83,16 @@ class Tenant extends Model
         return $this->hasOne(Subscription::class, 'tenant_id')->latestOfMany();
     }
 
+    public function branding(): HasOne
+    {
+        return $this->hasOne(TenantBranding::class, 'tenant_id');
+    }
+
+    public function brandingAssets(): HasMany
+    {
+        return $this->hasMany(TenantBrandingAsset::class, 'tenant_id');
+    }
+
     public function tenantModules(): HasMany
     {
         return $this->hasMany(TenantModule::class, 'tenant_id');
