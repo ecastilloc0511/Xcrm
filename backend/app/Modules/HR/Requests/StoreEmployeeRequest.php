@@ -31,3 +31,4 @@ class StoreEmployeeRequest extends FormRequest
         ];
     }
 }
+

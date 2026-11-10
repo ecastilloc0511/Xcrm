@@ -125,3 +125,4 @@ export class FinanceService {
     return this.http.get<{ data: FinanceSummary }>(`${this.baseUrl}/summary`);
   }
 }
+

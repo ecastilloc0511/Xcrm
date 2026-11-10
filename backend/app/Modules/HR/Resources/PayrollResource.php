@@ -29,3 +29,4 @@ class PayrollResource extends JsonResource
         ];
     }
 }
+

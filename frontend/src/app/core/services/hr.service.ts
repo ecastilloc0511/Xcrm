@@ -77,3 +77,4 @@ export class HRService {
     return this.http.get<{ data: HRSummary }>(`${this.baseUrl}/summary`);
   }
 }
+

@@ -74,3 +74,4 @@ export interface FinanceSummary {
   monthly_expense_gtq: number;
   net_flow_gtq: number;
 }
+

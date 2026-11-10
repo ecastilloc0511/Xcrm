@@ -26,3 +26,4 @@ class GeneratePayrollRequest extends FormRequest
         ];
     }
 }
+

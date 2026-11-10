@@ -22,3 +22,4 @@ class AttendanceResource extends JsonResource
         ];
     }
 }
+

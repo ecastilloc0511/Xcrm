@@ -731,3 +731,4 @@ export class HRComponent implements OnInit {
     });
   }
 }
+

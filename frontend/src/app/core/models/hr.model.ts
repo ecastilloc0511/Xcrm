@@ -76,3 +76,4 @@ export interface HRSummary {
   last_payroll_code: string;
   last_payroll_net: number;
 }
+
