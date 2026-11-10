@@ -82,6 +82,20 @@ import { TenantService } from '../../core/services/tenant.service';
             <span>Módulos & Suscripción</span>
           </a>
 
+          <a
+            routerLink="/integrations"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
+              </svg>
+              <span>Integration Hub</span>
+            </span>
+            <span class="text-[9px] bg-cyan-950/60 text-cyan-400 px-1.5 py-0.5 rounded font-mono font-semibold">API</span>
+          </a>
+
           <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
             Comercial (CRM Core)
           </div>

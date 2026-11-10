@@ -23,11 +23,15 @@ use App\Modules\Clinic\Controllers\ClinicController;
 use App\Modules\Purchases\Controllers\PurchaseController;
 use App\Modules\Finance\Controllers\FinanceController;
 use App\Modules\HR\Controllers\HRController;
+use App\Modules\Integrations\Controllers\IntegrationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // Rutas públicas de autenticación (Rate-limited: 6 intentos por minuto para prevenir fuerza bruta)
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
+
+    // Webhook público para proveedores externos
+    Route::post('/integrations/webhooks/{provider}', [IntegrationController::class, 'webhook']);
 
     // Rutas autenticadas globales
     Route::middleware('auth:sanctum')->group(function () {
@@ -212,6 +216,13 @@ Route::prefix('v1')->group(function () {
                 Route::post('hr/attendance', [HRController::class, 'storeAttendance']);
                 Route::get('hr/summary', [HRController::class, 'summary']);
             });
+
+            // Integration Hub (Catálogo central y gestión de conectores por tenant)
+            Route::get('integrations/providers', [IntegrationController::class, 'providers']);
+            Route::get('integrations/connections', [IntegrationController::class, 'connections']);
+            Route::post('integrations/connections', [IntegrationController::class, 'connect']);
+            Route::post('integrations/connections/{id}/test', [IntegrationController::class, 'test']);
+            Route::delete('integrations/connections/{id}', [IntegrationController::class, 'disconnect']);
         });
     });
 });

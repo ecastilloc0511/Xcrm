@@ -21,6 +21,7 @@ import { ClinicComponent } from './features/clinic/clinic.component';
 import { PurchasesComponent } from './features/purchases/purchases.component';
 import { FinanceComponent } from './features/finance/finance.component';
 import { HRComponent } from './features/hr/hr.component';
+import { IntegrationHubComponent } from './features/integrations/integration-hub.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -51,6 +52,7 @@ export const routes: Routes = [
       { path: 'purchases', component: PurchasesComponent },
       { path: 'finance', component: FinanceComponent },
       { path: 'hr', component: HRComponent },
+      { path: 'integrations', component: IntegrationHubComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
