@@ -1,11 +1,14 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { TenantService } from '../services/tenant.service';
 
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const tenantService = inject(TenantService);
+  const router = inject(Router);
 
   const token = authService.token();
   const tenantId = tenantService.getTenantId();
@@ -25,6 +28,17 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
 
   const clonedReq = req.clone({ headers });
 
-  return next(clonedReq);
+  return next(clonedReq).pipe(
+    catchError((error: HttpErrorResponse) => {
+      // Si el servidor responde 401 No Autorizado y no es la petición de login
+      if (error.status === 401 && !req.url.includes('/auth/login')) {
+        authService.clearSession();
+        router.navigate(['/login'], {
+          queryParams: { sessionExpired: 'true' },
+        });
+      }
+      return throwError(() => error);
+    })
+  );
 };
 

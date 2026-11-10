@@ -23,9 +23,10 @@ import { FinanceComponent } from './features/finance/finance.component';
 import { HRComponent } from './features/hr/hr.component';
 import { IntegrationHubComponent } from './features/integrations/integration-hub.component';
 import { authGuard } from './core/guards/auth.guard';
+import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
+  { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   {
     path: '',
     component: MainLayoutComponent,

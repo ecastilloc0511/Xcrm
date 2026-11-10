@@ -94,3 +94,4 @@ class IntegrationProviderSeeder extends Seeder
         }
     }
 }
+

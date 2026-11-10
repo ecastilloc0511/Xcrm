@@ -31,3 +31,4 @@ export interface ConnectProviderDto {
   name: string;
   credentials: Record<string, string>;
 }
+

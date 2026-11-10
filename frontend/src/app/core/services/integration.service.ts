@@ -39,3 +39,4 @@ export class IntegrationService {
     return this.http.delete<{ message: string }>(`${this.baseUrl}/connections/${id}`);
   }
 }
+

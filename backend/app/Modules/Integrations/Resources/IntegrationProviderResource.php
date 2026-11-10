@@ -23,3 +23,4 @@ class IntegrationProviderResource extends JsonResource
         ];
     }
 }
+

@@ -34,3 +34,4 @@ class IntegrationProvider extends Model
         return $this->hasMany(TenantIntegration::class, 'provider_id');
     }
 }
+

@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
@@ -89,6 +89,19 @@ import { AuthService } from '../../../core/services/auth.service';
             <p class="text-sm text-slate-500 mt-1.5">Ingresa tus credenciales corporativas para acceder al sistema.</p>
           </div>
 
+          <!-- Session Expired Notice -->
+          @if (sessionExpiredNotice()) {
+            <div class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-3">
+              <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+              <div>
+                <strong class="font-semibold block text-amber-900">Sesión Expirada o No Autenticado</strong>
+                <span>Tu sesión ha expirado por seguridad o no tienes acceso. Por favor identifícate nuevamente.</span>
+              </div>
+            </div>
+          }
+
           <!-- Error Alert -->
           @if (errorMessage()) {
             <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-3">
@@ -168,19 +181,27 @@ import { AuthService } from '../../../core/services/auth.service';
     </div>
   `,
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly currentYear = new Date().getFullYear();
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  readonly sessionExpiredNotice = signal(false);
 
   readonly form = this.fb.group({
     email: ['admin@xpertscrm.com', [Validators.required, Validators.email]],
     password: ['Password123!', [Validators.required]],
   });
+
+  ngOnInit(): void {
+    if (this.route.snapshot.queryParams['sessionExpired'] === 'true') {
+      this.sessionExpiredNotice.set(true);
+    }
+  }
 
   onSubmit(): void {
     if (this.form.invalid) return;
@@ -193,7 +214,8 @@ export class LoginComponent {
     this.authService.login({ email: email!, password: password! }).subscribe({
       next: () => {
         this.loading.set(false);
-        this.router.navigate(['/dashboard']);
+        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+        this.router.navigateByUrl(returnUrl);
       },
       error: (err) => {
         this.loading.set(false);

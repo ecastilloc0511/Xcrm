@@ -46,3 +46,4 @@ class IntegrationManager
         return isset($this->connectors[$providerCode]);
     }
 }
+

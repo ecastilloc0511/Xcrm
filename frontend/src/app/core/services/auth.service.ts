@@ -72,7 +72,7 @@ export class AuthService {
     localStorage.setItem(this.USER_KEY, JSON.stringify(user));
   }
 
-  private clearSession(): void {
+  clearSession(): void {
     this.token.set(null);
     this.currentUser.set(null);
     this.tenantService.setTenant(null);

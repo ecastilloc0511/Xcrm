@@ -21,3 +21,4 @@ interface IntegrationConnectorInterface
      */
     public function handleWebhook(?string $tenantId, array $payload, ?string $signature = null): array;
 }
+

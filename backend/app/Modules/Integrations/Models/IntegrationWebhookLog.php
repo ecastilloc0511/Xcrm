@@ -25,3 +25,4 @@ class IntegrationWebhookLog extends Model
         'payload' => 'array',
     ];
 }
+
