@@ -211,3 +211,4 @@ class TenantBrandingService
         return preg_replace($dangerousCss, '', $css);
     }
 }
+

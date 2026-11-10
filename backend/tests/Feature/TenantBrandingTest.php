@@ -224,3 +224,4 @@ class TenantBrandingTest extends TestCase
             ->assertJsonPath('data.primary_color', '#2B7BFF');
     }
 }
+

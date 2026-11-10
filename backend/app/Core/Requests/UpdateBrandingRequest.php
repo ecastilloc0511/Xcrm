@@ -27,3 +27,4 @@ class UpdateBrandingRequest extends FormRequest
         ];
     }
 }
+

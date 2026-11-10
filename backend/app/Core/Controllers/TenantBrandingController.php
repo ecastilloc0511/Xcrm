@@ -82,3 +82,4 @@ class TenantBrandingController extends Controller
         ]);
     }
 }
+

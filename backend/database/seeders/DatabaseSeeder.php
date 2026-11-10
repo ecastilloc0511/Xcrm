@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ModuleCatalogSeeder::class,
             PlanSeeder::class,
             IntegrationProviderSeeder::class,
+            NotificationTemplateSeeder::class,
         ]);
 
         // 2. Crear Tenant Demo inicial

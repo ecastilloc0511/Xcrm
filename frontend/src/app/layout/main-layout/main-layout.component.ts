@@ -107,6 +107,20 @@ import { BrandingService } from '../../core/services/branding.service';
           </a>
 
           <a
+            routerLink="/templates"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>Plantillas & Mensajes</span>
+            </span>
+            <span class="text-[9px] bg-amber-950/60 text-amber-300 px-1.5 py-0.5 rounded font-mono font-semibold">TPL</span>
+          </a>
+
+          <a
             routerLink="/integrations"
             routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
             class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"

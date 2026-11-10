@@ -29,3 +29,4 @@ export interface UpdateBrandingPayload {
   quote_disclaimer?: string | null;
   custom_css?: string | null;
 }
+

@@ -25,6 +25,7 @@ use App\Modules\Finance\Controllers\FinanceController;
 use App\Modules\HR\Controllers\HRController;
 use App\Modules\Integrations\Controllers\IntegrationController;
 use App\Core\Controllers\TenantBrandingController;
+use App\Core\Controllers\NotificationTemplateController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -233,6 +234,15 @@ Route::prefix('v1')->group(function () {
             Route::put('branding', [TenantBrandingController::class, 'update']);
             Route::post('branding/assets', [TenantBrandingController::class, 'uploadAsset']);
             Route::post('branding/reset', [TenantBrandingController::class, 'reset']);
+
+            // Sistema de Plantillas y Notificaciones Multicanal
+            Route::get('templates', [NotificationTemplateController::class, 'index']);
+            Route::get('templates/dispatches', [NotificationTemplateController::class, 'dispatches']);
+            Route::get('templates/{code}', [NotificationTemplateController::class, 'show']);
+            Route::put('templates/{code}', [NotificationTemplateController::class, 'update']);
+            Route::post('templates/{code}/preview', [NotificationTemplateController::class, 'preview']);
+            Route::post('templates/{code}/send-test', [NotificationTemplateController::class, 'sendTest']);
+            Route::post('templates/{code}/reset', [NotificationTemplateController::class, 'reset']);
         });
     });
 });
