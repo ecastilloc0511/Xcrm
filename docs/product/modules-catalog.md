@@ -27,3 +27,5 @@
 | **`RESTAURANT`** | Salón, Plano de Mesas, Comandas KDS y Cobro con Propina | Hospitalidad | Enterprise | `CORE`, `INVENTORY` | **Producción / Completado** |
 | **`WORKSHOP`** | Taller Mecánico, Reparaciones, Activos del Cliente y OTs | Operaciones | Enterprise | `CORE`, `CRM_CLIENTS`, `INVENTORY` | **Producción / Completado** |
 | **`CLINIC`** | Clínicas, Expediente Electrónico, Signos Vitales y Recetas Digitales | Salud | Enterprise | `CORE`, `CRM_CLIENTS`, `APPOINTMENTS` | **Producción / Completado** |
+| **`PURCHASES`** | Compras, Proveedores, Órdenes de Compra y Recepción en Kardex | Operaciones | Pro | `CORE`, `INVENTORY` | **Producción / Completado** |
+| **`FINANCE`** | Finanzas, Cuentas Bancarias, Cuentas por Cobrar (CxC), Cuentas por Pagar (CxP) y Flujo de Caja | Finanzas | Pro | `CORE` | **Producción / Completado** |

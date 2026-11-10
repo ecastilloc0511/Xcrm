@@ -45,3 +45,4 @@ export interface PurchaseOrder {
   items?: PurchaseOrderItem[];
   created_at?: string;
 }
+

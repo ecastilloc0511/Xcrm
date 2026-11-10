@@ -42,3 +42,4 @@ class PurchaseOrderResource extends JsonResource
         ];
     }
 }
+

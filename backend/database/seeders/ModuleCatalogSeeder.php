@@ -180,6 +180,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE', 'INVENTORY'],
                 'permissions' => ['purchases.orders.manage', 'purchases.suppliers.manage'],
             ],
+            [
+                'code' => 'FINANCE',
+                'name' => 'Finanzas, Tesorería, Cuentas por Cobrar y por Pagar',
+                'description' => 'Bancos, cajas, cuentas por cobrar a clientes (CxC), cuentas por pagar a proveedores (CxP) y flujo de caja en Quetzales y Dólares.',
+                'category' => 'finance',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE'],
+                'permissions' => ['finance.accounts.manage', 'finance.receivables.manage', 'finance.payables.manage', 'finance.cashflow.view'],
+            ],
         ];
 
         foreach ($modules as $mod) {

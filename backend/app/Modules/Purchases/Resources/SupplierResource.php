@@ -24,3 +24,4 @@ class SupplierResource extends JsonResource
         ];
     }
 }
+

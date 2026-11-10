@@ -21,6 +21,7 @@ use App\Modules\Restaurant\Controllers\RestaurantController;
 use App\Modules\Workshop\Controllers\WorkshopController;
 use App\Modules\Clinic\Controllers\ClinicController;
 use App\Modules\Purchases\Controllers\PurchaseController;
+use App\Modules\Finance\Controllers\FinanceController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -182,6 +183,21 @@ Route::prefix('v1')->group(function () {
                 Route::get('purchases/orders/{order}', [PurchaseController::class, 'showOrder']);
                 Route::post('purchases/orders/{order}/approve', [PurchaseController::class, 'approveOrder']);
                 Route::post('purchases/orders/{order}/receive', [PurchaseController::class, 'receiveOrder']);
+            });
+
+            // Módulo Finanzas, Tesorería, CxC y CxP (Gated by FINANCE)
+            Route::middleware('module.active:FINANCE')->group(function () {
+                Route::get('finance/accounts', [FinanceController::class, 'accounts']);
+                Route::post('finance/accounts', [FinanceController::class, 'storeAccount']);
+                Route::get('finance/receivables', [FinanceController::class, 'receivables']);
+                Route::post('finance/receivables', [FinanceController::class, 'storeReceivable']);
+                Route::post('finance/receivables/{id}/payments', [FinanceController::class, 'recordReceivablePayment']);
+                Route::get('finance/payables', [FinanceController::class, 'payables']);
+                Route::post('finance/payables', [FinanceController::class, 'storePayable']);
+                Route::post('finance/payables/{id}/payments', [FinanceController::class, 'recordPayablePayment']);
+                Route::get('finance/cash-flow', [FinanceController::class, 'cashFlow']);
+                Route::post('finance/cash-flow', [FinanceController::class, 'recordDirectCashFlow']);
+                Route::get('finance/summary', [FinanceController::class, 'summary']);
             });
         });
     });

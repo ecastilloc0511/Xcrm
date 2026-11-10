@@ -37,3 +37,4 @@ class Supplier extends Model
         return $this->hasMany(PurchaseOrder::class, 'supplier_id');
     }
 }
+

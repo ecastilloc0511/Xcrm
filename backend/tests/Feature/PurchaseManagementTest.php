@@ -249,3 +249,4 @@ class PurchaseManagementTest extends TestCase
         $attackResponse->assertStatus(422);
     }
 }
+

@@ -18,3 +18,4 @@ class ReceivePurchaseOrderRequest extends FormRequest
         ];
     }
 }
+

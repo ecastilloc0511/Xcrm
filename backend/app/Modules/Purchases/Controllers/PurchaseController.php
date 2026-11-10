@@ -111,3 +111,4 @@ class PurchaseController extends Controller
         ]);
     }
 }
+
