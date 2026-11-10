@@ -190,6 +190,16 @@ class ModuleCatalogSeeder extends Seeder
                 'dependencies' => ['CORE'],
                 'permissions' => ['finance.accounts.manage', 'finance.receivables.manage', 'finance.payables.manage', 'finance.cashflow.view'],
             ],
+            [
+                'code' => 'HUMAN_RESOURCES',
+                'name' => 'Recursos Humanos, Empleados y Planilla',
+                'description' => 'Gestión de colaboradores, expedientes laborales, asistencia y cálculo automático de nómina/planilla con deducciones de ley (IGSS, ISR y Bonificación Dto. 37-2001).',
+                'category' => 'hr',
+                'tier_minimum' => 'pro',
+                'is_core' => false,
+                'dependencies' => ['CORE'],
+                'permissions' => ['hr.employees.manage', 'hr.payrolls.manage', 'hr.attendance.manage'],
+            ],
         ];
 
         foreach ($modules as $mod) {

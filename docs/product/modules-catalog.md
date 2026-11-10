@@ -29,3 +29,4 @@
 | **`CLINIC`** | Clínicas, Expediente Electrónico, Signos Vitales y Recetas Digitales | Salud | Enterprise | `CORE`, `CRM_CLIENTS`, `APPOINTMENTS` | **Producción / Completado** |
 | **`PURCHASES`** | Compras, Proveedores, Órdenes de Compra y Recepción en Kardex | Operaciones | Pro | `CORE`, `INVENTORY` | **Producción / Completado** |
 | **`FINANCE`** | Finanzas, Cuentas Bancarias, Cuentas por Cobrar (CxC), Cuentas por Pagar (CxP) y Flujo de Caja | Finanzas | Pro | `CORE` | **Producción / Completado** |
+| **`HUMAN_RESOURCES`** | Recursos Humanos, Empleados, Asistencia y Planilla/Nómina con IGSS e ISR Guatemala | Talento Humano | Pro | `CORE` | **Producción / Completado** |

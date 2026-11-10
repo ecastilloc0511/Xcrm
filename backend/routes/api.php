@@ -22,6 +22,7 @@ use App\Modules\Workshop\Controllers\WorkshopController;
 use App\Modules\Clinic\Controllers\ClinicController;
 use App\Modules\Purchases\Controllers\PurchaseController;
 use App\Modules\Finance\Controllers\FinanceController;
+use App\Modules\HR\Controllers\HRController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -198,6 +199,18 @@ Route::prefix('v1')->group(function () {
                 Route::get('finance/cash-flow', [FinanceController::class, 'cashFlow']);
                 Route::post('finance/cash-flow', [FinanceController::class, 'recordDirectCashFlow']);
                 Route::get('finance/summary', [FinanceController::class, 'summary']);
+            });
+
+            // Módulo Recursos Humanos, Empleados y Planilla (Gated by HUMAN_RESOURCES)
+            Route::middleware('module.active:HUMAN_RESOURCES')->group(function () {
+                Route::get('hr/employees', [HRController::class, 'employees']);
+                Route::post('hr/employees', [HRController::class, 'storeEmployee']);
+                Route::get('hr/payrolls', [HRController::class, 'payrolls']);
+                Route::post('hr/payrolls/generate', [HRController::class, 'generatePayroll']);
+                Route::post('hr/payrolls/{id}/approve', [HRController::class, 'approvePayroll']);
+                Route::post('hr/payrolls/{id}/disburse', [HRController::class, 'disbursePayroll']);
+                Route::post('hr/attendance', [HRController::class, 'storeAttendance']);
+                Route::get('hr/summary', [HRController::class, 'summary']);
             });
         });
     });

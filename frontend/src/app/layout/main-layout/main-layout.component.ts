@@ -201,6 +201,20 @@ import { TenantService } from '../../core/services/tenant.service';
             <span class="text-[9px] bg-emerald-950/60 text-emerald-400 px-1.5 py-0.5 rounded font-mono font-semibold">GTQ</span>
           </a>
 
+          <a
+            routerLink="/hr"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+              <span>Recursos Humanos & Nómina</span>
+            </span>
+            <span class="text-[9px] bg-indigo-950/60 text-indigo-400 px-1.5 py-0.5 rounded font-mono font-semibold">IGSS</span>
+          </a>
+
           <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
             Operaciones & Verticales
           </div>
