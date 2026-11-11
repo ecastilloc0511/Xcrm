@@ -19,3 +19,4 @@ class SendTestNotificationRequest extends FormRequest
         ];
     }
 }
+

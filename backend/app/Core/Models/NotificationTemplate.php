@@ -42,3 +42,4 @@ class NotificationTemplate extends Model
         return is_null($this->tenant_id);
     }
 }
+

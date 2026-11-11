@@ -216,3 +216,4 @@ class TemplateEngineService
         return preg_replace($patterns, '', $html);
     }
 }
+

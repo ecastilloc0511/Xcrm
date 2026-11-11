@@ -50,3 +50,4 @@ export interface SaveTemplatePayload {
   channel?: string;
   is_active?: boolean;
 }
+

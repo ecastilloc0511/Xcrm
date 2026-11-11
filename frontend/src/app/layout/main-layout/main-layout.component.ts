@@ -134,6 +134,20 @@ import { BrandingService } from '../../core/services/branding.service';
             <span class="text-[9px] bg-cyan-950/60 text-cyan-400 px-1.5 py-0.5 rounded font-mono font-semibold">API</span>
           </a>
 
+          <a
+            routerLink="/widgets"
+            routerLinkActive="bg-[#2B7BFF] text-white font-medium shadow-xs"
+            class="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#B8C2DA] hover:bg-[#131B36] hover:text-white transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+              </svg>
+              <span>Widgets Web</span>
+            </span>
+            <span class="text-[9px] bg-emerald-950/60 text-emerald-300 px-1.5 py-0.5 rounded font-mono font-semibold">JS</span>
+          </a>
+
           <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
             Comercial (CRM Core)
           </div>

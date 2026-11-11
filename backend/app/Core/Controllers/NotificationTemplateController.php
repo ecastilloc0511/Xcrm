@@ -128,3 +128,4 @@ class NotificationTemplateController extends Controller
         ]);
     }
 }
+

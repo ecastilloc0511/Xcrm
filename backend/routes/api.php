@@ -26,6 +26,8 @@ use App\Modules\HR\Controllers\HRController;
 use App\Modules\Integrations\Controllers\IntegrationController;
 use App\Core\Controllers\TenantBrandingController;
 use App\Core\Controllers\NotificationTemplateController;
+use App\Core\Controllers\WebWidgetController;
+use App\Core\Controllers\PublicWidgetController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -37,6 +39,14 @@ Route::prefix('v1')->group(function () {
 
     // Webhook público para proveedores externos
     Route::post('/integrations/webhooks/{provider}', [IntegrationController::class, 'webhook']);
+
+    // Rutas públicas de Web Widget Embebible (Rate-limited: 60 peticiones/minuto por IP)
+    Route::prefix('public/widget')->middleware('throttle:60,1')->group(function () {
+        Route::get('{widget_key}/config', [PublicWidgetController::class, 'config']);
+        Route::post('{widget_key}/init', [PublicWidgetController::class, 'init']);
+        Route::post('{widget_key}/message', [PublicWidgetController::class, 'message']);
+    });
+    Route::get('/widget.js', [PublicWidgetController::class, 'script']);
 
     // Rutas autenticadas globales
     Route::middleware('auth:sanctum')->group(function () {
@@ -243,6 +253,11 @@ Route::prefix('v1')->group(function () {
             Route::post('templates/{code}/preview', [NotificationTemplateController::class, 'preview']);
             Route::post('templates/{code}/send-test', [NotificationTemplateController::class, 'sendTest']);
             Route::post('templates/{code}/reset', [NotificationTemplateController::class, 'reset']);
+
+            // Widget Web Embebible (Constructor y gestión de widgets)
+            Route::apiResource('widgets', WebWidgetController::class);
+            Route::post('widgets/{id}/toggle', [WebWidgetController::class, 'toggle']);
+            Route::get('widgets/{id}/sessions', [WebWidgetController::class, 'sessions']);
         });
     });
 });

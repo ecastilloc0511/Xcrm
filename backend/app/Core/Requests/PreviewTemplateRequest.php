@@ -19,3 +19,4 @@ class PreviewTemplateRequest extends FormRequest
         ];
     }
 }
+

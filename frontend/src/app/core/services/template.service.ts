@@ -58,3 +58,4 @@ export class TemplateService {
     return this.http.get<ApiResponse<NotificationDispatch[]>>(`${this.API_URL}/dispatches`);
   }
 }
+

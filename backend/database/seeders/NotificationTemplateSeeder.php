@@ -189,3 +189,4 @@ class NotificationTemplateSeeder extends Seeder
         }
     }
 }
+
