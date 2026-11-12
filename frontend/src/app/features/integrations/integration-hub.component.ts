@@ -12,82 +12,82 @@ import {
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <div class="space-y-6 max-w-7xl mx-auto p-4 sm:p-6">
+    <div class="space-y-6 max-w-7xl mx-auto p-4 sm:p-6 text-slate-900">
       <!-- Header -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-3.5">
-          <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 shadow-xs">
+          <span class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center shrink-0 shadow-xs">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
             </svg>
           </span>
           <div>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2.5">
               Integration Hub
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">
                 Connectors & Webhooks
               </span>
             </h1>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-600 font-medium mt-0.5">
               Catálogo central de conectores oficiales (Meta, Google, Correo, Pagos y Webhooks) aislados por empresa.
             </p>
           </div>
         </div>
 
         <!-- Status Pill -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs text-slate-700 font-medium shadow-xs self-start md:self-auto">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs text-slate-800 font-bold shadow-xs self-start md:self-auto">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>{{ connectedCount() }} conexiones activas</span>
         </div>
       </div>
 
       <!-- Categories Filter Tabs -->
-      <div class="flex items-center gap-2 border-b border-slate-200 pb-2 text-xs overflow-x-auto">
+      <div class="flex items-center gap-2 border-b border-slate-200 pb-3 text-xs overflow-x-auto">
         <button
           (click)="selectedCategory.set('')"
-          [ngClass]="selectedCategory() === '' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer"
+          [ngClass]="selectedCategory() === '' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap cursor-pointer"
         >
           Todos los Proveedores
         </button>
         <button
           (click)="selectedCategory.set('messaging')"
-          [ngClass]="selectedCategory() === 'messaging' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          [ngClass]="selectedCategory() === 'messaging' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-2 cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           Mensajería & Meta
         </button>
         <button
           (click)="selectedCategory.set('calendar')"
-          [ngClass]="selectedCategory() === 'calendar' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          [ngClass]="selectedCategory() === 'calendar' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-2 cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
           Calendarios
         </button>
         <button
           (click)="selectedCategory.set('email')"
-          [ngClass]="selectedCategory() === 'email' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          [ngClass]="selectedCategory() === 'email' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-2 cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
           Correo Transaccional
         </button>
         <button
           (click)="selectedCategory.set('payments')"
-          [ngClass]="selectedCategory() === 'payments' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          [ngClass]="selectedCategory() === 'payments' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-2 cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
           Pagos & Pasarelas
         </button>
         <button
           (click)="selectedCategory.set('automation')"
-          [ngClass]="selectedCategory() === 'automation' ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'"
-          class="px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+          [ngClass]="selectedCategory() === 'automation' ? 'bg-indigo-600 text-white font-bold shadow-sm border border-indigo-600' : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold border border-slate-300 shadow-2xs'"
+          class="px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-2 cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
           Automatización (n8n)
         </button>
       </div>
@@ -111,20 +111,20 @@ import {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           @for (provider of filteredProviders(); track provider.id) {
             @let conn = getConnectionForProvider(provider.id);
-            <div class="p-5 rounded-xl bg-white border border-slate-200/90 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all space-y-4 shadow-xs">
+            <div class="p-5 rounded-xl bg-white border border-slate-300 flex flex-col justify-between hover:border-indigo-400 hover:shadow-md transition-all space-y-4 shadow-xs">
               <div>
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3">
                     <div
                       class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm shadow-xs border"
                       [ngClass]="{
-                        'bg-emerald-50 text-emerald-700 border-emerald-200': provider.code === 'meta_whatsapp',
-                        'bg-pink-50 text-pink-700 border-pink-200': provider.code === 'meta_instagram',
-                        'bg-blue-50 text-blue-700 border-blue-200': provider.code === 'meta_messenger',
-                        'bg-sky-50 text-sky-700 border-sky-200': provider.code === 'google_calendar',
-                        'bg-purple-50 text-purple-700 border-purple-200': provider.code === 'resend_email',
-                        'bg-indigo-50 text-indigo-700 border-indigo-200': provider.code === 'stripe_payments',
-                        'bg-amber-50 text-amber-700 border-amber-200': provider.code === 'n8n_webhooks'
+                        'bg-emerald-50 text-emerald-800 border-emerald-300': provider.code === 'meta_whatsapp',
+                        'bg-pink-50 text-pink-800 border-pink-300': provider.code === 'meta_instagram',
+                        'bg-blue-50 text-blue-800 border-blue-300': provider.code === 'meta_messenger',
+                        'bg-sky-50 text-sky-800 border-sky-300': provider.code === 'google_calendar',
+                        'bg-purple-50 text-purple-800 border-purple-300': provider.code === 'resend_email',
+                        'bg-indigo-50 text-indigo-800 border-indigo-300': provider.code === 'stripe_payments',
+                        'bg-amber-50 text-amber-800 border-amber-300': provider.code === 'n8n_webhooks'
                       }"
                     >
                       @if (provider.code === 'meta_whatsapp') { WA }
@@ -137,37 +137,37 @@ import {
                     </div>
                     <div>
                       <h3 class="text-sm font-bold text-slate-900">{{ provider.name }}</h3>
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{{ provider.category }}</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ provider.category }}</span>
                     </div>
                   </div>
 
                   @if (conn) {
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1.5">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Conectado
                     </span>
                   } @else {
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-slate-500 bg-slate-100 border border-slate-200">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-slate-700 bg-slate-100 border border-slate-300">
                       Disponible
                     </span>
                   }
                 </div>
 
-                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                <p class="text-xs text-slate-700 mt-3 leading-relaxed font-normal">
                   {{ provider.description }}
                 </p>
 
                 <!-- Supported Capabilities Tags -->
                 <div class="flex flex-wrap gap-1.5 mt-3">
                   @for (cap of provider.supported_capabilities; track cap) {
-                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200 font-mono">
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-300 font-mono font-medium">
                       {{ cap }}
                     </span>
                   }
                 </div>
 
                 @if (conn && conn.last_sync_at) {
-                  <div class="text-[11px] font-mono text-slate-400 mt-3 flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div class="text-[11px] font-mono text-slate-600 mt-3 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     Última sinc: {{ conn.last_sync_at | date:'dd/MM/yyyy HH:mm' }}
@@ -176,11 +176,11 @@ import {
               </div>
 
               <!-- Actions -->
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
                 @if (conn) {
                   <button
                     (click)="testConnection(conn.id)"
-                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center gap-1.5 cursor-pointer"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
                   >
                     <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -189,7 +189,7 @@ import {
                   </button>
                   <button
                     (click)="disconnect(conn.id)"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition cursor-pointer"
                   >
                     Desconectar
                   </button>

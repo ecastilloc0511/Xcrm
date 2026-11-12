@@ -64,3 +64,4 @@ export class WidgetService {
     return this.http.post<ApiResponse<any>>(`${this.PUBLIC_API_URL}/${widgetKey}/message`, payload);
   }
 }
+

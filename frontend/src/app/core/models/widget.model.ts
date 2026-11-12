@@ -50,3 +50,4 @@ export interface WidgetSession {
   created_at: string;
   messages?: { id: number; sender_type: string; message: string; created_at: string }[];
 }
+

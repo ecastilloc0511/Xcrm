@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
@@ -10,28 +10,52 @@ import { BrandingService } from '../../core/services/branding.service';
   standalone: true,
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <div class="min-h-screen bg-slate-50 text-slate-800 flex flex-col md:flex-row font-sans">
-      <!-- Sidebar -->
+    <div class="min-h-screen bg-slate-50 text-slate-800 flex flex-col md:flex-row font-sans relative">
+      <!-- Mobile Backdrop Overlay -->
+      @if (mobileMenuOpen()) {
+        <div
+          class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs md:hidden transition-opacity"
+          (click)="closeMobileMenu()"
+        ></div>
+      }
+
+      <!-- Sidebar (Static on desktop, off-canvas drawer on mobile) -->
       <aside
-        class="w-full md:w-64 text-[#B8C2DA] flex flex-col shrink-0 border-r border-[#172347] transition-colors"
+        class="text-[#B8C2DA] flex flex-col shrink-0 border-r border-[#172347] transition-transform duration-300 ease-in-out z-50
+               fixed inset-y-0 left-0 w-72 max-w-[85vw] md:static md:w-64 md:translate-x-0"
+        [class.-translate-x-full]="!mobileMenuOpen()"
+        [class.translate-x-0]="mobileMenuOpen()"
         [style.backgroundColor]="brandingService.currentBranding()?.sidebar_color || '#0A1024'"
       >
         <!-- Brand Header -->
-        <div class="h-16 flex items-center px-6 border-b border-[#172347] gap-3">
-          @if (brandingService.currentBranding()?.logo_url) {
-            <img [src]="brandingService.currentBranding()?.logo_url" alt="Logo Empresa" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-white p-0.5" />
-          } @else {
-            <img src="logo-symbol.svg" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs" />
-          }
-          <div>
-            <div class="flex items-center gap-1 leading-none">
-              <span class="font-black text-base tracking-tight text-white font-sans">
-                {{ tenantService.currentTenant()?.commercial_name ? (tenantService.currentTenant()?.commercial_name | slice:0:10) : 'XPERTS' }}
-              </span>
-              <span class="font-black text-base tracking-tight text-[#2B7BFF]">CRM</span>
+        <div class="h-16 flex items-center justify-between px-5 border-b border-[#172347]">
+          <div class="flex items-center gap-3">
+            @if (brandingService.currentBranding()?.logo_url) {
+              <img [src]="brandingService.currentBranding()?.logo_url" alt="Logo Empresa" class="w-9 h-9 rounded-xl object-contain shadow-xs bg-white p-0.5" />
+            } @else {
+              <img src="logo-symbol.svg" alt="XPERTS CRM Logo" class="w-9 h-9 rounded-xl object-contain shadow-xs" />
+            }
+            <div>
+              <div class="flex items-center gap-1 leading-none">
+                <span class="font-black text-base tracking-tight text-white font-sans">
+                  {{ tenantService.currentTenant()?.commercial_name ? (tenantService.currentTenant()?.commercial_name | slice:0:10) : 'XPERTS' }}
+                </span>
+                <span class="font-black text-base tracking-tight text-[#2B7BFF]">CRM</span>
+              </div>
+              <span class="text-[9px] text-[#8C9BBF] font-semibold uppercase tracking-wider block mt-1">Enterprise Platform</span>
             </div>
-            <span class="text-[9px] text-[#8C9BBF] font-semibold uppercase tracking-wider block mt-1">Enterprise Platform</span>
           </div>
+
+          <!-- Close button for mobile drawer -->
+          <button
+            (click)="closeMobileMenu()"
+            class="md:hidden p-1.5 text-slate-400 hover:text-white hover:bg-[#131B36] rounded-lg transition cursor-pointer"
+            title="Cerrar menú"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
         </div>
 
         <!-- Active Tenant Callout -->
@@ -53,7 +77,7 @@ import { BrandingService } from '../../core/services/branding.service';
         </div>
 
         <!-- Navigation Links -->
-        <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto">
+        <nav (click)="closeMobileMenu()" class="flex-1 p-3.5 space-y-1 overflow-y-auto">
           <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#627096]">
             General
           </div>
@@ -416,25 +440,47 @@ import { BrandingService } from '../../core/services/branding.service';
       </aside>
 
       <!-- Main Content Stage -->
-      <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-50 text-slate-900">
         <!-- Top Executive Navbar -->
-        <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0 shadow-2xs">
+        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 shadow-2xs">
           <div class="flex items-center gap-3">
-            <span class="text-xs font-medium text-slate-500">
-              Ambiente de Trabajo Multi-Tenant:
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.8 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Aislamiento Activo
-            </span>
+            <!-- Mobile Hamburger Button -->
+            <button
+              (click)="toggleMobileMenu()"
+              class="md:hidden p-2 -ml-1 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+              title="Abrir menú"
+              aria-label="Abrir menú"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+
+            <!-- Mobile Brand Title -->
+            <div class="flex items-center gap-2 md:hidden">
+              <span class="font-black text-sm tracking-tight text-slate-900">
+                {{ tenantService.currentTenant()?.commercial_name ? (tenantService.currentTenant()?.commercial_name | slice:0:12) : 'XPERTS' }}
+              </span>
+              <span class="font-black text-sm tracking-tight text-[#2B7BFF]">CRM</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3">
+              <span class="text-xs font-semibold text-slate-600">
+                Ambiente de Trabajo Multi-Tenant:
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.8 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Aislamiento Activo
+              </span>
+            </div>
           </div>
 
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3 sm:gap-4">
             <div class="text-right hidden sm:block">
-              <span class="text-xs font-semibold text-slate-800 block">
+              <span class="text-xs font-bold text-slate-900 block truncate max-w-[150px] lg:max-w-none">
                 {{ tenantService.currentTenant()?.commercial_name }}
               </span>
-              <span class="text-[10px] text-slate-500 font-mono block">
+              <span class="text-[10px] text-slate-600 font-mono block">
                 Moneda Base: {{ tenantService.currentTenant()?.currency ?? 'GTQ' }}
               </span>
             </div>
@@ -445,7 +491,7 @@ import { BrandingService } from '../../core/services/branding.service';
         </header>
 
         <!-- Route View Container -->
-        <section class="flex-1 p-6 lg:p-8 overflow-y-auto">
+        <section class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto bg-slate-50 text-slate-900">
           <router-outlet></router-outlet>
         </section>
       </main>
@@ -456,6 +502,16 @@ export class MainLayoutComponent implements OnInit {
   readonly authService = inject(AuthService);
   readonly tenantService = inject(TenantService);
   readonly brandingService = inject(BrandingService);
+
+  readonly mobileMenuOpen = signal<boolean>(false);
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {

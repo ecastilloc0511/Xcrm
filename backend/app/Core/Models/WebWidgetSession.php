@@ -59,3 +59,4 @@ class WebWidgetSession extends Model
         return $this->hasMany(WebWidgetMessage::class, 'session_id');
     }
 }
+

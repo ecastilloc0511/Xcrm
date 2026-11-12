@@ -29,3 +29,4 @@ class WebWidgetMessage extends Model
         return $this->belongsTo(WebWidgetSession::class, 'session_id');
     }
 }
+

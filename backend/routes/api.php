@@ -15,6 +15,7 @@ use App\Modules\Fiscal\Controllers\InvoiceController;
 use App\Modules\Inventory\Controllers\ProductController;
 use App\Modules\Comms\Controllers\WhatsAppController;
 use App\Modules\Ai\Controllers\AiController;
+use App\Modules\Ai\Controllers\AiAgentController;
 use App\Modules\Pos\Controllers\PosController;
 use App\Modules\Appointments\Controllers\AppointmentController;
 use App\Modules\Restaurant\Controllers\RestaurantController;
@@ -28,6 +29,8 @@ use App\Core\Controllers\TenantBrandingController;
 use App\Core\Controllers\NotificationTemplateController;
 use App\Core\Controllers\WebWidgetController;
 use App\Core\Controllers\PublicWidgetController;
+use App\Core\Controllers\ExecutiveDashboardController;
+use App\Core\Controllers\AdminPackageModuleController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -56,6 +59,10 @@ Route::prefix('v1')->group(function () {
         // Rutas bajo el alcance obligatorio del Tenant
         Route::middleware('tenant.member')->group(function () {
             Route::get('/tenants/current', [TenantController::class, 'current']);
+
+            // Dashboard Corporativo & Ejecutivo (Multi-sucursal, Ventas, Gastos, Pipeline y Funnel)
+            Route::get('/dashboard/executive', [ExecutiveDashboardController::class, 'metrics']);
+
             Route::get('/branches', [BranchController::class, 'index']);
             Route::post('/branches', [BranchController::class, 'store'])->middleware('quota:branches');
 
@@ -67,8 +74,20 @@ Route::prefix('v1')->group(function () {
 
             // Catálogo y gestión de módulos
             Route::get('/modules', [ModuleController::class, 'index']);
+            Route::post('/modules/request-activation', [AdminPackageModuleController::class, 'requestActivation']);
             Route::post('/modules/{code}/activate', [ModuleController::class, 'activate']);
             Route::post('/modules/{code}/deactivate', [ModuleController::class, 'deactivate']);
+
+            // Gestión Superadmin: Precios de Paquetes y Autorización de Módulos Adicionales
+            Route::prefix('admin')->group(function () {
+                Route::get('/packages', [AdminPackageModuleController::class, 'getPackages']);
+                Route::put('/packages/{id}', [AdminPackageModuleController::class, 'updatePackagePrice']);
+                Route::get('/modules', [AdminPackageModuleController::class, 'getAddonModules']);
+                Route::put('/modules/{id}/price', [AdminPackageModuleController::class, 'updateModulePrice']);
+                Route::get('/modules/requests', [AdminPackageModuleController::class, 'getPendingRequests']);
+                Route::post('/modules/{tenantModuleId}/authorize', [AdminPackageModuleController::class, 'authorizeActivation']);
+                Route::post('/modules/{tenantModuleId}/reject', [AdminPackageModuleController::class, 'rejectActivation']);
+            });
 
             // Módulo CRM Core: Clientes y Contactos (Gated by CRM_CLIENTS)
             Route::middleware('module.active:CRM_CLIENTS')->group(function () {
@@ -143,6 +162,21 @@ Route::prefix('v1')->group(function () {
                 Route::get('ai/conversations', [AiController::class, 'conversations']);
                 Route::get('ai/conversations/{conversation}/messages', [AiController::class, 'messages']);
                 Route::get('ai/usage', [AiController::class, 'usage']);
+
+                // Motor de Agentes IA (Orquestación, Prompts vX, RAG y Herramientas Seguras)
+                Route::get('ai/agents', [AiAgentController::class, 'index']);
+                Route::post('ai/agents', [AiAgentController::class, 'store']);
+                Route::get('ai/agents/{id}', [AiAgentController::class, 'show']);
+                Route::put('ai/agents/{id}', [AiAgentController::class, 'update']);
+                Route::delete('ai/agents/{id}', [AiAgentController::class, 'destroy']);
+                Route::get('ai/agents/{id}/prompts', [AiAgentController::class, 'getPrompts']);
+                Route::post('ai/agents/{id}/prompts', [AiAgentController::class, 'publishPrompt']);
+                Route::post('ai/agents/{id}/prompts/{version}/restore', [AiAgentController::class, 'restorePrompt']);
+                Route::get('ai/agents/{id}/knowledge', [AiAgentController::class, 'getKnowledge']);
+                Route::post('ai/agents/{id}/knowledge', [AiAgentController::class, 'storeKnowledge']);
+                Route::delete('ai/agents/{id}/knowledge/{itemId}', [AiAgentController::class, 'destroyKnowledge']);
+                Route::post('ai/agents/{id}/test-chat', [AiAgentController::class, 'testChat']);
+                Route::get('ai/agents/{id}/usage', [AiAgentController::class, 'getUsage']);
             });
 
             // Módulo Punto de Venta: POS y Turnos de Caja (Gated by POS)

@@ -24,12 +24,18 @@ class Module extends Model
         'dependencies',
         'permissions',
         'status',
+        'addon_price_monthly',
+        'addon_price_annual',
+        'requires_approval',
     ];
 
     protected $casts = [
         'is_core' => 'boolean',
         'dependencies' => 'array',
         'permissions' => 'array',
+        'addon_price_monthly' => 'decimal:2',
+        'addon_price_annual' => 'decimal:2',
+        'requires_approval' => 'boolean',
     ];
 
     public function tenantModules(): HasMany

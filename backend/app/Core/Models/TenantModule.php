@@ -21,11 +21,19 @@ class TenantModule extends Model
         'activated_at',
         'expires_at',
         'settings',
+        'addon_price_applied',
+        'approved_by',
+        'approved_at',
+        'requested_at',
+        'notes',
     ];
 
     protected $casts = [
         'activated_at' => 'datetime',
         'expires_at' => 'datetime',
+        'approved_at' => 'datetime',
+        'requested_at' => 'datetime',
+        'addon_price_applied' => 'decimal:2',
         'settings' => 'array',
     ];
 

@@ -285,3 +285,4 @@ class WebWidgetTest extends TestCase
         $this->assertStringContainsString('xcrm-widget-root', $response->getContent());
     }
 }
+

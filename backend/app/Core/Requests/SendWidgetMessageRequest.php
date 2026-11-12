@@ -22,3 +22,4 @@ class SendWidgetMessageRequest extends FormRequest
         ];
     }
 }
+

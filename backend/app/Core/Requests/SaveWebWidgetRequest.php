@@ -29,3 +29,4 @@ class SaveWebWidgetRequest extends FormRequest
         ];
     }
 }
+
