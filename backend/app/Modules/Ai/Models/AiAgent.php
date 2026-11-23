@@ -74,3 +74,4 @@ class AiAgent extends Model
         return $this->hasMany(AiAgentUsageLog::class, 'agent_id');
     }
 }
+

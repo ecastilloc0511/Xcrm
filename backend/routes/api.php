@@ -11,6 +11,8 @@ use App\Modules\Crm\Controllers\LeadController;
 use App\Modules\Crm\Controllers\OpportunityController;
 use App\Modules\Crm\Controllers\PipelineController;
 use App\Modules\Crm\Controllers\QuoteController;
+use App\Modules\Fiscal\Controllers\FelConfigController;
+use App\Modules\Fiscal\Controllers\FelDocumentController;
 use App\Modules\Fiscal\Controllers\InvoiceController;
 use App\Modules\Inventory\Controllers\ProductController;
 use App\Modules\Comms\Controllers\WhatsAppController;
@@ -130,6 +132,20 @@ Route::prefix('v1')->group(function () {
 
             // Módulo Fiscal: Facturación Electrónica SAT Guatemala (Gated by FEL_GT)
             Route::middleware('module.active:FEL_GT')->group(function () {
+                // Configuración FEL INFILE
+                Route::get('fiscal/fel/config', [FelConfigController::class, 'show']);
+                Route::put('fiscal/fel/config', [FelConfigController::class, 'storeOrUpdate']);
+                Route::post('fiscal/fel/test-connection', [FelConfigController::class, 'testConnection']);
+
+                // Gestión de Documentos FEL DTE
+                Route::get('fiscal/fel/documents', [FelDocumentController::class, 'index']);
+                Route::post('fiscal/fel/documents/issue', [FelDocumentController::class, 'issue']);
+                Route::get('fiscal/fel/documents/{id}', [FelDocumentController::class, 'show']);
+                Route::get('fiscal/fel/documents/{id}/xml', [FelDocumentController::class, 'getXml']);
+                Route::post('fiscal/fel/documents/{id}/cancel', [FelDocumentController::class, 'cancel']);
+                Route::post('fiscal/fel/documents/{id}/retry', [FelDocumentController::class, 'retry']);
+
+                // Facturas internas y emisión directa
                 Route::post('fiscal/invoices/{invoice}/certify', [InvoiceController::class, 'certify']);
                 Route::post('fiscal/invoices/{invoice}/annul', [InvoiceController::class, 'annul']);
                 Route::post('fiscal/invoices/from-quote/{quote}', [InvoiceController::class, 'fromQuote']);

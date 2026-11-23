@@ -143,4 +143,14 @@ class Tenant extends Model
 
         return $codes;
     }
+
+    public function felConfig(): HasOne
+    {
+        return $this->hasOne(\App\Modules\Fiscal\Models\CompanyFelConfig::class, 'tenant_id');
+    }
+
+    public function felDocuments(): HasMany
+    {
+        return $this->hasMany(\App\Modules\Fiscal\Models\FelDocument::class, 'tenant_id');
+    }
 }

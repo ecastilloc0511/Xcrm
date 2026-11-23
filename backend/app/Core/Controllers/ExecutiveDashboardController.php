@@ -36,3 +36,4 @@ class ExecutiveDashboardController extends Controller
         ]);
     }
 }
+

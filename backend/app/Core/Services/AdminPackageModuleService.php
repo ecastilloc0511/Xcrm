@@ -145,3 +145,4 @@ class AdminPackageModuleService
         return $tenantModule->load(['module', 'tenant']);
     }
 }
+

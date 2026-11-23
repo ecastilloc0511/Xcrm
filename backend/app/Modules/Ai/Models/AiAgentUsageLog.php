@@ -48,3 +48,4 @@ class AiAgentUsageLog extends Model
         return $this->belongsTo(Tenant::class, 'tenant_id');
     }
 }
+

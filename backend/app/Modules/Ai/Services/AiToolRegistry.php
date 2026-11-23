@@ -247,3 +247,4 @@ class AiToolRegistry
         })->toArray();
     }
 }
+

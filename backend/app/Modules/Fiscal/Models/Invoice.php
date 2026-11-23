@@ -86,6 +86,11 @@ class Invoice extends Model
         return $this->hasMany(InvoiceItem::class);
     }
 
+    public function felDocument(): HasOne
+    {
+        return $this->hasOne(\App\Modules\Fiscal\Models\FelDocument::class, 'invoice_id');
+    }
+
     public function isCertified(): bool
     {
         return $this->status === 'certified';

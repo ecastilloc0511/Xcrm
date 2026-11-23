@@ -865,7 +865,7 @@ export class DashboardComponent implements OnInit {
   loadBranches(): void {
     this.dashboardService.getBranches().subscribe({
       next: (res) => this.branches.set(res.data ?? []),
-      error: () => {},
+      error: () => { },
     });
   }
 
@@ -881,7 +881,7 @@ export class DashboardComponent implements OnInit {
       next: (res) => {
         if (res.data) this.metrics.set(res.data);
       },
-      error: () => {},
+      error: () => { },
     });
   }
 
@@ -914,7 +914,7 @@ export class DashboardComponent implements OnInit {
         this.pendingRequests.set(res.data ?? []);
         this.pendingRequestsCount.set(res.data?.length ?? 0);
       },
-      error: () => {},
+      error: () => { },
     });
   }
 

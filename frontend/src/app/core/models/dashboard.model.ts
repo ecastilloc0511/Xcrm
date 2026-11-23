@@ -118,3 +118,4 @@ export interface ModuleActivationRequest {
     addon_price_monthly: number;
   };
 }
+
