@@ -214,5 +214,29 @@ class CustomerManagementTest extends TestCase
         $response->assertStatus(403)
             ->assertJsonPath('error.code', 'MODULE_NOT_ACTIVE');
     }
+
+    public function test_can_fetch_full_360_profile_of_customer(): void
+    {
+        $customer = Customer::create([
+            'tenant_id' => $this->tenantA->id,
+            'code' => 'CLI-360-TEST',
+            'name' => 'Cliente Perfil 360',
+            'tax_id' => '12345678',
+        ]);
+
+        $response = $this->actingAs($this->userA)
+            ->withHeader('X-Tenant-ID', $this->tenantA->id)
+            ->getJson("/api/v1/crm/customers/{$customer->id}/full-profile");
+
+        $response->assertOk();
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('data.customer.name', 'Cliente Perfil 360');
+        $this->assertArrayHasKey('financial_summary', $response->json('data'));
+        $this->assertArrayHasKey('contacts', $response->json('data'));
+        $this->assertArrayHasKey('opportunities', $response->json('data'));
+        $this->assertArrayHasKey('quotes', $response->json('data'));
+        $this->assertArrayHasKey('invoices', $response->json('data'));
+        $this->assertArrayHasKey('activities', $response->json('data'));
+    }
 }
 

@@ -101,6 +101,7 @@ Route::prefix('v1')->group(function () {
                 Route::post('crm/customers/import/preview', [CrmImportExportController::class, 'preview']);
                 Route::post('crm/customers/import', [CrmImportExportController::class, 'importCustomers']);
                 Route::get('crm/customers/export', [CrmImportExportController::class, 'exportCustomers']);
+                Route::get('crm/customers/{customer}/full-profile', [CustomerController::class, 'fullProfile']);
                 Route::apiResource('crm/customers', CustomerController::class);
             });
 

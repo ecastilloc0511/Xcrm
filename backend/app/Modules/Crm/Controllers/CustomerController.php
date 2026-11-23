@@ -110,5 +110,50 @@ class CustomerController extends Controller
             'message' => 'Cliente eliminado correctamente.',
         ]);
     }
+
+    /**
+     * Ficha 360° Integral del Cliente (Sección 4.B).
+     */
+    public function fullProfile(Customer $customer): JsonResponse
+    {
+        $customer->load([
+            'contacts',
+            'assignedUser:id,name,email',
+            'opportunities.pipelineStage',
+            'quotes' => fn ($q) => $q->latest()->limit(20),
+            'invoices' => fn ($q) => $q->latest()->limit(20),
+            'activities' => fn ($q) => $q->latest()->limit(25),
+        ]);
+
+        $totalQuoted = (float)$customer->quotes()->whereIn('status', ['sent', 'accepted'])->sum('total');
+        $totalInvoiced = (float)$customer->invoices()->where('status', 'certified')->sum('total');
+        $nextAction = $customer->activities()
+            ->whereIn('status', ['pending', 'scheduled'])
+            ->where('due_date', '>=', now())
+            ->orderBy('due_date', 'asc')
+            ->first();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'customer' => new CustomerResource($customer),
+                'contacts' => $customer->contacts,
+                'opportunities' => $customer->opportunities,
+                'quotes' => $customer->quotes,
+                'invoices' => $customer->invoices,
+                'activities' => $customer->activities,
+                'financial_summary' => [
+                    'total_quoted' => $totalQuoted,
+                    'total_invoiced' => $totalInvoiced,
+                ],
+                'next_action' => $nextAction ? [
+                    'id' => $nextAction->id,
+                    'type' => $nextAction->type,
+                    'subject' => $nextAction->subject,
+                    'due_date' => $nextAction->due_date,
+                ] : null,
+            ],
+        ]);
+    }
 }
 

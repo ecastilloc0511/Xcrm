@@ -56,5 +56,25 @@ class Customer extends Model
     {
         return $this->belongsTo(User::class, 'assigned_user_id');
     }
+
+    public function opportunities(): HasMany
+    {
+        return $this->hasMany(Opportunity::class, 'customer_id');
+    }
+
+    public function quotes(): HasMany
+    {
+        return $this->hasMany(Quote::class, 'customer_id');
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(\App\Modules\Fiscal\Models\Invoice::class, 'customer_id');
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(Activity::class, 'customer_id');
+    }
 }
 
