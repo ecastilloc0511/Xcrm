@@ -27,13 +27,11 @@ import { TemplateManagerComponent } from './features/templates/template-manager.
 import { WidgetManagerComponent } from './features/widgets/widget-manager.component';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
-import { rootGuard } from './core/guards/root.guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    canActivate: [rootGuard],
     loadComponent: () => import('./features/landing/landing.component').then(m => m.LandingComponent),
   },
   {

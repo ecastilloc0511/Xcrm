@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { PublicLandingService, DemoRequestPayload } from '../../core/services/public-landing.service';
+import { AuthService } from '../../core/services/auth.service';
 
 interface FaqItem {
   question: string;
@@ -54,12 +55,22 @@ interface FaqItem {
 
           <!-- Action Buttons -->
           <div class="flex items-center gap-3">
-            <a
-              routerLink="/login"
-              class="text-xs font-bold text-[#B8C2DA] hover:text-white px-3.5 py-2 rounded-lg hover:bg-[#131B36] transition-colors"
-            >
-              Ingresar al CRM
-            </a>
+            @if (authService.isAuthenticated()) {
+              <a
+                routerLink="/dashboard"
+                class="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#131B36] hover:bg-[#1E2B52] border border-[#1E2B52] px-3.5 py-2 rounded-xl transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Ir al Dashboard</span>
+              </a>
+            } @else {
+              <a
+                routerLink="/login"
+                class="text-xs font-bold text-[#B8C2DA] hover:text-white px-3.5 py-2 rounded-lg hover:bg-[#131B36] transition-colors"
+              >
+                Ingresar al CRM
+              </a>
+            }
             <button
               (click)="scrollTo('demo-form', $event)"
               class="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#2B7BFF] hover:bg-[#0F5BE6] rounded-xl shadow-lg shadow-[#2B7BFF]/25 hover:shadow-[#2B7BFF]/40 transition-all cursor-pointer"
@@ -621,12 +632,21 @@ interface FaqItem {
                 </a>
               </div>
               <div class="pt-2">
-                <a
-                  routerLink="/login"
-                  class="inline-block px-4 py-2 rounded-lg bg-[#131B36] text-[#B8C2DA] hover:text-white hover:bg-[#1E2B52] border border-[#1E2B52] transition-colors"
-                >
-                  Acceso a Clientes &rarr;
-                </a>
+                @if (authService.isAuthenticated()) {
+                  <a
+                    routerLink="/dashboard"
+                    class="inline-block px-4 py-2 rounded-lg bg-[#2B7BFF] text-white hover:bg-[#0F5BE6] transition-colors font-semibold"
+                  >
+                    Ir al Dashboard &rarr;
+                  </a>
+                } @else {
+                  <a
+                    routerLink="/login"
+                    class="inline-block px-4 py-2 rounded-lg bg-[#131B36] text-[#B8C2DA] hover:text-white hover:bg-[#1E2B52] border border-[#1E2B52] transition-colors"
+                  >
+                    Acceso a Clientes &rarr;
+                  </a>
+                }
               </div>
             </div>
           </div>
@@ -652,6 +672,7 @@ interface FaqItem {
 export class LandingComponent {
   private readonly fb = inject(FormBuilder);
   private readonly landingService = inject(PublicLandingService);
+  readonly authService = inject(AuthService);
 
   isSubmitting = false;
   submittedSuccessfully = false;
