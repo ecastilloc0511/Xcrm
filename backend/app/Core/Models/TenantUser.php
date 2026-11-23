@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TenantUser extends Model
 {
-    use HasFactory, HasUuids, BelongsToTenant;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     protected $table = 'tenant_users';
 
@@ -45,12 +45,18 @@ class TenantUser extends Model
 
     public function hasPermission(string $permissionCode): bool
     {
-        foreach ($this->roles as $role) {
+        $roles = $this->roles()->with('permissions')->where(function ($query) {
+            $query->whereNull('roles.tenant_id')->orWhere('roles.tenant_id', $this->tenant_id);
+        })->get();
+        foreach ($roles as $role) {
+            if ($role->tenant_id === null && $role->is_system && $role->slug === 'admin') {
+                return true;
+            }
             if ($role->hasPermission($permissionCode)) {
                 return true;
             }
         }
+
         return false;
     }
 }
-

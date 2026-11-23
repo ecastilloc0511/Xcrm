@@ -54,7 +54,7 @@ class ClinicManagementTest extends TestCase
             'is_main' => true,
         ]);
         $this->doctorA = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantA->id,
             'user_id' => $this->doctorA->id,
             'role_id' => 1,
@@ -87,7 +87,7 @@ class ClinicManagementTest extends TestCase
             'is_main' => true,
         ]);
         $this->doctorB = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantB->id,
             'user_id' => $this->doctorB->id,
             'role_id' => 1,

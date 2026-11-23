@@ -46,6 +46,10 @@ class RoleSeeder extends Seeder
             'crm.quotes.view',
             'crm.quotes.create',
             'crm.activities.manage',
+            'crm.pipelines.view',
+            'crm.quotes.update',
+            'crm.quotes.manage',
+            'reports.view',
         ])->get();
         $branchRole->permissions()->sync($branchPermissions->pluck('id'));
 
@@ -72,6 +76,10 @@ class RoleSeeder extends Seeder
             'crm.quotes.view',
             'crm.quotes.create',
             'crm.activities.manage',
+            'crm.pipelines.view',
+            'crm.quotes.update',
+            'crm.quotes.manage',
+            'reports.view',
         ])->get();
         $salesRole->permissions()->sync($salesPermissions->pluck('id'));
 
@@ -95,4 +103,3 @@ class RoleSeeder extends Seeder
         $viewerRole->permissions()->sync($viewerPermissions->pluck('id'));
     }
 }
-

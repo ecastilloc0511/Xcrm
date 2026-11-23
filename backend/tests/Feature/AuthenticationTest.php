@@ -26,7 +26,7 @@ class AuthenticationTest extends TestCase
             'password' => bcrypt('secret1234'),
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $tenant->id,
             'user_id' => $user->id,
             'status' => 'active',
@@ -85,7 +85,7 @@ class AuthenticationTest extends TestCase
             'password' => bcrypt('secret1234'),
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $tenant->id,
             'user_id' => $user->id,
             'status' => 'active',

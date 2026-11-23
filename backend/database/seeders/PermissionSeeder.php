@@ -54,9 +54,20 @@ class PermissionSeeder extends Seeder
             ['code' => 'inventory.stock.adjust', 'name' => 'Ajustar existencias y movimientos de stock', 'module' => 'INVENTORY'],
         ];
 
+        $extraCodes = [
+            'crm.pipelines.view',
+            'crm.leads.delete', 'crm.leads.export', 'crm.quotes.update', 'crm.quotes.delete', 'crm.quotes.manage',
+            'reports.view', 'comms.view', 'comms.manage', 'ai.view', 'ai.manage',
+            'pos.view', 'pos.manage', 'appointments.view', 'appointments.manage',
+            'restaurant.view', 'restaurant.manage', 'workshop.view', 'workshop.manage',
+            'clinic.view', 'clinic.manage', 'purchases.view', 'purchases.manage',
+            'finance.view', 'finance.manage', 'hr.view', 'hr.manage',
+        ];
+        foreach ($extraCodes as $code) {
+            $permissions[] = ['code' => $code, 'name' => $code, 'module' => 'CORE'];
+        }
         foreach ($permissions as $perm) {
             Permission::updateOrCreate(['code' => $perm['code']], $perm);
         }
     }
 }
-

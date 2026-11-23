@@ -48,7 +48,7 @@ class TenantBrandingTest extends TestCase
             'email' => 'branding@empresa-demo.com',
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $this->branch->id,
@@ -197,7 +197,7 @@ class TenantBrandingTest extends TestCase
 
         // Consultar branding de Tenant 2 con usuario de Tenant 2
         $otherUser = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $otherTenant->id,
             'user_id' => $otherUser->id,
             'status' => 'active',

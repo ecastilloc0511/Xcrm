@@ -51,7 +51,7 @@ class NotificationTemplateTest extends TestCase
             'email' => 'admin@empresa-test.com',
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $this->branch->id,
@@ -163,7 +163,7 @@ class NotificationTemplateTest extends TestCase
 
         // Usuario de Tenant 2 consulta la plantilla
         $otherUser = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $otherTenant->id,
             'user_id' => $otherUser->id,
             'status' => 'active',

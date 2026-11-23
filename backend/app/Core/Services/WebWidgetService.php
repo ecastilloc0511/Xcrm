@@ -8,8 +8,8 @@ use App\Core\Models\WebWidgetSession;
 use App\Modules\Crm\Models\Customer;
 use App\Modules\Crm\Models\Lead;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 
 class WebWidgetService
 {
@@ -31,9 +31,9 @@ class WebWidgetService
     {
         $branding = $this->brandingService->getBranding($tenantId);
 
-        $widget = new WebWidget();
+        $widget = new WebWidget;
         $widget->tenant_id = $tenantId;
-        $widget->widget_key = 'wid_' . Str::random(32);
+        $widget->widget_key = 'wid_'.Str::random(32);
         $widget->name = $data['name'] ?? 'Asistente Web Comercial';
         $widget->title = $data['title'] ?? '¿Necesitas ayuda?';
         $widget->subtitle = $data['subtitle'] ?? 'Estamos en línea para atenderte';
@@ -75,13 +75,14 @@ class WebWidgetService
         }
 
         $widget->save();
+
         return $widget;
     }
 
     public function toggleWidget(int $id, string $tenantId): WebWidget
     {
         $widget = $this->getWidget($id, $tenantId);
-        $widget->is_active = !$widget->is_active;
+        $widget->is_active = ! $widget->is_active;
         $widget->save();
 
         return $widget;
@@ -90,6 +91,7 @@ class WebWidgetService
     public function deleteWidget(int $id, string $tenantId): bool
     {
         $widget = $this->getWidget($id, $tenantId);
+
         return (bool) $widget->delete();
     }
 
@@ -97,9 +99,7 @@ class WebWidgetService
     {
         $widget = WebWidget::with('tenant')->where('widget_key', $widgetKey)->firstOrFail();
 
-        if (!$widget->is_active) {
-            throw new InvalidArgumentException("El widget de chat se encuentra desactivado temporalmente.");
-        }
+        abort_unless($widget->is_active && $widget->tenant->isActive(), 403);
 
         $this->validateOrigin($widget, $origin);
 
@@ -123,6 +123,8 @@ class WebWidgetService
     public function initSession(string $widgetKey, ?string $sessionToken = null, ?string $origin = null, ?string $ip = null): array
     {
         $widget = WebWidget::where('widget_key', $widgetKey)->firstOrFail();
+        abort_unless($widget->is_active && $widget->tenant->isActive(), 403);
+        $this->limitPublicRequests($widget);
         $this->validateOrigin($widget, $origin);
 
         if ($sessionToken) {
@@ -132,7 +134,9 @@ class WebWidgetService
                 ->first();
 
             if ($session) {
+                abort_unless($session->status === 'active' && $session->last_activity_at?->greaterThan(now()->subDay()), 403);
                 $session->update(['last_activity_at' => now()]);
+
                 return [
                     'session_token' => $session->session_token,
                     'is_new' => false,
@@ -146,7 +150,7 @@ class WebWidgetService
             }
         }
 
-        $newToken = 'wses_' . Str::random(32);
+        $newToken = 'wses_'.Str::random(32);
         $session = WebWidgetSession::create([
             'widget_id' => $widget->id,
             'tenant_id' => $widget->tenant_id,
@@ -173,19 +177,30 @@ class WebWidgetService
         string $message,
         ?string $name = null,
         ?string $email = null,
-        ?string $phone = null
+        ?string $phone = null,
+        ?string $origin = null
     ): array {
         $widget = WebWidget::with('tenant')->where('widget_key', $widgetKey)->firstOrFail();
-
+        abort_unless($widget->is_active && $widget->tenant->isActive(), 403);
+        $this->validateOrigin($widget, $origin);
+        $this->limitPublicRequests($widget);
         $session = WebWidgetSession::where('widget_id', $widget->id)
             ->where('session_token', $sessionToken)
             ->firstOrFail();
 
+        abort_unless($session->status === 'active' && $session->last_activity_at?->greaterThan(now()->subDay()), 403);
+
         // Actualizar datos del visitante si fueron suministrados
         $updateSession = ['last_activity_at' => now()];
-        if ($name && !$session->visitor_name) $updateSession['visitor_name'] = $name;
-        if ($email && !$session->visitor_email) $updateSession['visitor_email'] = $email;
-        if ($phone && !$session->visitor_phone) $updateSession['visitor_phone'] = $phone;
+        if ($name && ! $session->visitor_name) {
+            $updateSession['visitor_name'] = $name;
+        }
+        if ($email && ! $session->visitor_email) {
+            $updateSession['visitor_email'] = $email;
+        }
+        if ($phone && ! $session->visitor_phone) {
+            $updateSession['visitor_phone'] = $phone;
+        }
         $session->update($updateSession);
 
         // Crear o vincular Prospecto (Lead) en el CRM si tenemos datos
@@ -232,12 +247,12 @@ class WebWidgetService
     private function validateOrigin(WebWidget $widget, ?string $origin): void
     {
         $allowed = $widget->allowed_domains;
-        if (empty($allowed) || !is_array($allowed)) {
+        if (empty($allowed) || ! is_array($allowed)) {
             return; // Permite cualquier dominio si la lista está vacía
         }
 
         if (empty($origin)) {
-            return;
+            abort(403, 'Se requiere un origen para este widget.');
         }
 
         $originHost = parse_url($origin, PHP_URL_HOST) ?: $origin;
@@ -248,12 +263,12 @@ class WebWidgetService
             $cleanDomain = preg_replace('#^https?://#', '', $cleanDomain);
             $cleanDomain = explode(':', $cleanDomain)[0]; // strip port
 
-            if ($originHost === $cleanDomain || str_ends_with($originHost, '.' . $cleanDomain)) {
+            if ($originHost === $cleanDomain || str_ends_with($originHost, '.'.$cleanDomain)) {
                 return;
             }
         }
 
-        throw new InvalidArgumentException("El dominio de origen [{$originHost}] no está autorizado para este widget de chat.");
+        abort(403, 'El dominio de origen no está autorizado para este widget.');
     }
 
     private function linkOrCreateCrmLead(WebWidgetSession $session, WebWidget $widget): void
@@ -265,7 +280,7 @@ class WebWidgetService
         $email = $session->visitor_email;
         $name = $session->visitor_name;
 
-        if (!$email && !$name) {
+        if (! $email && ! $name) {
             return;
         }
 
@@ -277,6 +292,7 @@ class WebWidgetService
 
             if ($customer) {
                 $session->update(['customer_id' => $customer->id]);
+
                 return;
             }
         }
@@ -286,12 +302,12 @@ class WebWidgetService
         $parts = explode(' ', $fullName, 2);
         $firstName = $parts[0] ?: 'Prospecto';
         $lastName = $parts[1] ?? 'Web';
-        $leadCode = 'LEAD-W-' . strtoupper(Str::random(6));
+        $leadCode = 'LEAD-W-'.strtoupper(Str::random(6));
 
         $lead = Lead::create([
             'tenant_id' => $widget->tenant_id,
             'code' => $leadCode,
-            'title' => 'Consulta Web - ' . $fullName,
+            'title' => 'Consulta Web - '.$fullName,
             'first_name' => $firstName,
             'last_name' => $lastName,
             'email' => $email,
@@ -302,5 +318,12 @@ class WebWidgetService
         ]);
 
         $session->update(['lead_id' => $lead->id]);
+    }
+
+    private function limitPublicRequests(WebWidget $widget): void
+    {
+        $key = 'public-widget:'.$widget->id;
+        abort_if(RateLimiter::tooManyAttempts($key, 120), 429);
+        RateLimiter::hit($key, 60);
     }
 }

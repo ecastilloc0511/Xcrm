@@ -49,7 +49,7 @@ class PlatformAdminSecurityTest extends TestCase
             'is_superadmin' => false,
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->regularUser->id,
             'branch_id' => $branch->id,
@@ -62,7 +62,7 @@ class PlatformAdminSecurityTest extends TestCase
             'is_superadmin' => true,
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->superadminUser->id,
             'branch_id' => $branch->id,

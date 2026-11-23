@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TemplateService } from '../../core/services/template.service';
 import { TenantService } from '../../core/services/tenant.service';
 import {
@@ -423,7 +422,6 @@ import {
 export class TemplateManagerComponent implements OnInit {
   protected readonly templateService = inject(TemplateService);
   protected readonly tenantService = inject(TenantService);
-  private readonly sanitizer = inject(DomSanitizer);
 
   templates = signal<NotificationTemplate[]>([]);
   dispatches = signal<NotificationDispatch[]>([]);
@@ -455,10 +453,7 @@ export class TemplateManagerComponent implements OnInit {
     return list;
   });
 
-  sanitizedPreviewHtml = computed<SafeHtml>(() => {
-    const raw = this.previewData()?.body_html || '';
-    return this.sanitizer.bypassSecurityTrustHtml(raw);
-  });
+  sanitizedPreviewHtml = computed(() => this.previewData()?.body_html || '');
 
   ngOnInit(): void {
     this.loadTemplates();

@@ -56,7 +56,7 @@ class AiAgentOrchestrationTest extends TestCase
             'email' => 'superadmin@xperts-ai.com',
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $this->branch->id,

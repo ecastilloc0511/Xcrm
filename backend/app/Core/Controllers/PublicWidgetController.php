@@ -54,7 +54,8 @@ class PublicWidgetController extends Controller
             $message,
             $name,
             $email,
-            $phone
+            $phone,
+            $request->header('Origin') ?: $request->header('Referer')
         );
 
         return response()->json([
@@ -115,13 +116,21 @@ class PublicWidgetController extends Controller
     panel.style.display = 'none';
   };
 
-  function initChat() {
+  function initChat(retried) {
     fetch(API_BASE + '/init', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ session_token: sessionToken })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (r.status === 403 && sessionToken && !retried) {
+        sessionToken = null;
+        localStorage.removeItem('xcrm_widget_session_' + widgetKey);
+        initChat(true);
+        return {};
+      }
+      return r.json();
+    })
     .then(function(res) {
       if (res.data && res.data.session_token) {
         sessionToken = res.data.session_token;
@@ -190,4 +199,3 @@ JAVASCRIPT;
         ]);
     }
 }
-

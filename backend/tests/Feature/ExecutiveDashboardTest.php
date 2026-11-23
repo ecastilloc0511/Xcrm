@@ -56,7 +56,7 @@ class ExecutiveDashboardTest extends TestCase
             'is_superadmin' => true,
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $this->branch->id,

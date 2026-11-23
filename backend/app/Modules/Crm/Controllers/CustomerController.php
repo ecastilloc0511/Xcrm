@@ -22,10 +22,10 @@ class CustomerController extends Controller
         if ($search = $request->query('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('commercial_name', 'like', "%{$search}%")
-                  ->orWhere('code', 'like', "%{$search}%")
-                  ->orWhere('tax_id', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('commercial_name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%")
+                    ->orWhere('tax_id', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
@@ -51,8 +51,8 @@ class CustomerController extends Controller
                     'per_page' => $customers->perPage(),
                     'total' => $customers->total(),
                     'last_page' => $customers->lastPage(),
-                ]
-            ]
+                ],
+            ],
         ]);
     }
 
@@ -66,7 +66,7 @@ class CustomerController extends Controller
             // Auto-assigns tenant_id via BelongsToTenant trait
             $customer = Customer::create($data);
 
-            if (!empty($contactsData)) {
+            if (! empty($contactsData)) {
                 foreach ($contactsData as $contactItem) {
                     $customer->contacts()->create($contactItem);
                 }
@@ -114,34 +114,48 @@ class CustomerController extends Controller
     /**
      * Ficha 360° Integral del Cliente (Sección 4.B).
      */
-    public function fullProfile(Customer $customer): JsonResponse
+    public function fullProfile(Request $request, Customer $customer): JsonResponse
     {
-        $customer->load([
+        $membership = $request->attributes->get('tenant_membership');
+        $canOpportunities = $membership->hasPermission('crm.opportunities.view');
+        $canQuotes = $membership->hasPermission('crm.quotes.view');
+        $canInvoices = $membership->hasPermission('fiscal.fel.view');
+        $canActivities = $membership->hasPermission('crm.activities.manage');
+        $relations = [
             'contacts',
             'assignedUser:id,name,email',
-            'opportunities.pipelineStage',
-            'quotes' => fn ($q) => $q->latest()->limit(20),
-            'invoices' => fn ($q) => $q->latest()->limit(20),
-            'activities' => fn ($q) => $q->latest()->limit(25),
-        ]);
+        ];
+        if ($canOpportunities) {
+            $relations[] = 'opportunities.pipelineStage';
+        }
+        if ($canQuotes) {
+            $relations['quotes'] = fn ($q) => $q->latest()->limit(20);
+        }
+        if ($canInvoices) {
+            $relations['invoices'] = fn ($q) => $q->latest()->limit(20);
+        }
+        if ($canActivities) {
+            $relations['activities'] = fn ($q) => $q->latest()->limit(25);
+        }
+        $customer->load($relations);
 
-        $totalQuoted = (float)$customer->quotes()->whereIn('status', ['sent', 'accepted'])->sum('total');
-        $totalInvoiced = (float)$customer->invoices()->where('status', 'certified')->sum('total');
-        $nextAction = $customer->activities()
+        $totalQuoted = $canQuotes ? (float) $customer->quotes()->whereIn('status', ['sent', 'accepted'])->sum('total') : null;
+        $totalInvoiced = $canInvoices ? (float) $customer->invoices()->where('status', 'certified')->sum('total') : null;
+        $nextAction = $canActivities ? $customer->activities()
             ->whereIn('status', ['pending', 'scheduled'])
             ->where('due_date', '>=', now())
             ->orderBy('due_date', 'asc')
-            ->first();
+            ->first() : null;
 
         return response()->json([
             'success' => true,
             'data' => [
                 'customer' => new CustomerResource($customer),
                 'contacts' => $customer->contacts,
-                'opportunities' => $customer->opportunities,
-                'quotes' => $customer->quotes,
-                'invoices' => $customer->invoices,
-                'activities' => $customer->activities,
+                'opportunities' => $canOpportunities ? $customer->opportunities : [],
+                'quotes' => $canQuotes ? $customer->quotes : [],
+                'invoices' => $canInvoices ? $customer->invoices : [],
+                'activities' => $canActivities ? $customer->activities : [],
                 'financial_summary' => [
                     'total_quoted' => $totalQuoted,
                     'total_invoiced' => $totalInvoiced,
@@ -156,4 +170,3 @@ class CustomerController extends Controller
         ]);
     }
 }
-

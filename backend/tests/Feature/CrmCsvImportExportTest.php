@@ -48,7 +48,7 @@ class CrmCsvImportExportTest extends TestCase
 
         $this->user = User::factory()->create();
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $branch->id,

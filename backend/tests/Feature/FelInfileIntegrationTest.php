@@ -52,7 +52,7 @@ class FelInfileIntegrationTest extends TestCase
             'is_main' => true,
         ]);
         $this->userA = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantA->id,
             'user_id' => $this->userA->id,
             'branch_id' => $branchA->id,
@@ -88,7 +88,7 @@ class FelInfileIntegrationTest extends TestCase
             'is_main' => true,
         ]);
         $this->userB = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantB->id,
             'user_id' => $this->userB->id,
             'branch_id' => $branchB->id,

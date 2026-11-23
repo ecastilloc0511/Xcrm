@@ -27,16 +27,25 @@ import { TemplateManagerComponent } from './features/templates/template-manager.
 import { WidgetManagerComponent } from './features/widgets/widget-manager.component';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { rootGuard } from './core/guards/root.guard';
 
 export const routes: Routes = [
-  { path: 'landing', loadComponent: () => import('./features/landing/landing.component').then(m => m.LandingComponent) },
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [rootGuard],
+    loadComponent: () => import('./features/landing/landing.component').then(m => m.LandingComponent),
+  },
+  {
+    path: 'landing',
+    loadComponent: () => import('./features/landing/landing.component').then(m => m.LandingComponent),
+  },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   {
     path: '',
     component: MainLayoutComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'branches', component: BranchesComponent },
       { path: 'modules', component: ModulesComponent },
@@ -63,5 +72,5 @@ export const routes: Routes = [
       { path: 'integrations', component: IntegrationHubComponent },
     ],
   },
-  { path: '**', redirectTo: 'dashboard' },
+  { path: '**', redirectTo: '' },
 ];

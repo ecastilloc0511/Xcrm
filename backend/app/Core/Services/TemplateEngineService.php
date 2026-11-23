@@ -21,8 +21,10 @@ class TemplateEngineService
             $key = $matches[1];
             if (array_key_exists($key, $variables)) {
                 $val = $variables[$key];
+
                 return is_scalar($val) ? (string) $val : json_encode($val);
             }
+
             return '';
         }, $content);
     }
@@ -71,6 +73,7 @@ class TemplateEngineService
 
         if ($tenantTpl) {
             $tenantTpl->setAttribute('is_customized', true);
+
             return $tenantTpl;
         }
 
@@ -79,11 +82,12 @@ class TemplateEngineService
             ->where('channel', $channel)
             ->first();
 
-        if (!$systemTpl) {
+        if (! $systemTpl) {
             throw new InvalidArgumentException("Plantilla [{$code}] para el canal [{$channel}] no encontrada.");
         }
 
         $systemTpl->setAttribute('is_customized', false);
+
         return $systemTpl;
     }
 
@@ -111,6 +115,7 @@ class TemplateEngineService
         $override->save();
 
         $override->setAttribute('is_customized', true);
+
         return $override;
     }
 
@@ -132,7 +137,7 @@ class TemplateEngineService
             'company_name' => $tenant->commercial_name,
             'company_logo' => $branding->logo_url ?: 'https://xpertscrm.com/logo-symbol.svg',
             'company_phone' => '+502 2200-1100',
-            'company_email' => 'soporte@' . ($tenant->slug ?: 'xpertscrm') . '.com',
+            'company_email' => 'soporte@'.($tenant->slug ?: 'xpertscrm').'.com',
             'primary_color' => $branding->primary_color ?: '#2B7BFF',
             'customer_name' => 'Ing. Juan Carlos Morales',
             'customer_email' => 'jmorales@corporacion.com',
@@ -150,7 +155,10 @@ class TemplateEngineService
         $mergedVariables = array_merge($defaultVariables, $customSampleData);
 
         $renderedSubject = $template->subject ? $this->interpolate($template->subject, $mergedVariables) : null;
-        $renderedHtml = $this->interpolate($template->body_html, $mergedVariables);
+        $escapedVariables = array_map(fn ($value) => htmlspecialchars(
+            is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'
+        ), $mergedVariables);
+        $renderedHtml = $this->sanitizeHtml($this->interpolate($template->body_html, $escapedVariables));
         $renderedText = $template->body_text ? $this->interpolate($template->body_text, $mergedVariables) : null;
 
         return [
@@ -190,12 +198,12 @@ class TemplateEngineService
             try {
                 Mail::html($preview['body_html'], function ($message) use ($recipient, $preview) {
                     $message->to($recipient)
-                        ->subject('[PRUEBA] ' . ($preview['subject'] ?: 'Notificación XPERTS CRM'));
+                        ->subject('[PRUEBA] '.($preview['subject'] ?: 'Notificación XPERTS CRM'));
                 });
             } catch (\Throwable $e) {
                 // Registrar advertencia sin bloquear la prueba
                 $dispatch->update([
-                    'error_message' => 'Simulación de prueba: ' . $e->getMessage(),
+                    'error_message' => 'Simulación de prueba: '.$e->getMessage(),
                 ]);
             }
         }
@@ -205,15 +213,6 @@ class TemplateEngineService
 
     private function sanitizeHtml(string $html): string
     {
-        // Eliminar scripts, iframes y comportamientos activos
-        $patterns = [
-            '/<script\b[^>]*>(.*?)<\/script>/is',
-            '/<iframe\b[^>]*>(.*?)<\/iframe>/is',
-            '/javascript:/i',
-            '/\bon\w+\s*=/i',
-        ];
-
-        return preg_replace($patterns, '', $html);
+        return app(SafeTemplateHtml::class)->sanitize($html);
     }
 }
-

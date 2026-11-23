@@ -78,8 +78,10 @@ class IntegrationController extends Controller
 
     public function webhook(Request $request, string $provider): JsonResponse
     {
+        abort_if(strlen($request->getContent()) > 262144, 413);
+        abort_unless($request->isJson(), 415);
         $signature = $request->header('X-Hub-Signature-256') ?? $request->header('X-Signature');
-        $result = $this->integrationService->processWebhook($provider, $request->all(), $signature);
+        $result = $this->integrationService->processWebhook($provider, $request->getContent(), $signature);
 
         return response()->json([
             'success' => true,
@@ -87,4 +89,3 @@ class IntegrationController extends Controller
         ]);
     }
 }
-

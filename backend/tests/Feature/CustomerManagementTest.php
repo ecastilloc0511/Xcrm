@@ -40,7 +40,7 @@ class CustomerManagementTest extends TestCase
             'email' => 'alfa@empresa.com',
             'password' => bcrypt('password123'),
         ]);
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantA->id,
             'user_id' => $this->userA->id,
             'status' => 'active',
@@ -59,7 +59,7 @@ class CustomerManagementTest extends TestCase
             'email' => 'beta@empresa.com',
             'password' => bcrypt('password123'),
         ]);
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantB->id,
             'user_id' => $this->userB->id,
             'status' => 'active',

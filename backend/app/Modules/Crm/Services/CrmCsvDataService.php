@@ -17,7 +17,7 @@ class CrmCsvDataService
     public function previewCsv(UploadedFile|string $file): array
     {
         $handle = $this->openFile($file);
-        if (!$handle) {
+        if (! $handle) {
             return ['error' => 'No se pudo abrir el archivo CSV.'];
         }
 
@@ -53,7 +53,7 @@ class CrmCsvDataService
     public function importCustomers(Tenant $tenant, UploadedFile|string $file, array $mappings, bool $skipDuplicates = true): array
     {
         $handle = $this->openFile($file);
-        if (!$handle) {
+        if (! $handle) {
             return ['error' => 'No se pudo abrir el archivo CSV.'];
         }
 
@@ -72,6 +72,7 @@ class CrmCsvDataService
                 if ($lineNum === 1) {
                     $data[0] = preg_replace('/^\xEF\xBB\xBF/', '', $data[0] ?? '');
                     $headers = array_map('trim', $data);
+
                     continue;
                 }
 
@@ -84,6 +85,7 @@ class CrmCsvDataService
                         'row' => $lineNum,
                         'reason' => 'El número de columnas no coincide con la cabecera.',
                     ];
+
                     continue;
                 }
 
@@ -103,6 +105,7 @@ class CrmCsvDataService
                         'row' => $lineNum,
                         'reason' => 'El nombre del cliente es obligatorio.',
                     ];
+
                     continue;
                 }
 
@@ -113,20 +116,21 @@ class CrmCsvDataService
                         ->whereNull('deleted_at');
 
                     $isDuplicate = false;
-                    if (!empty($taxId) && strtoupper($taxId) !== 'CF') {
+                    if (! empty($taxId) && strtoupper($taxId) !== 'CF') {
                         $isDuplicate = (clone $existsQuery)->where('tax_id', $taxId)->exists();
-                    } elseif (!empty($email)) {
+                    } elseif (! empty($email)) {
                         $isDuplicate = (clone $existsQuery)->where('email', $email)->exists();
                     }
 
                     if ($isDuplicate) {
                         $skipped++;
+
                         continue;
                     }
                 }
 
                 // Generar código único de cliente
-                $code = 'CLI-' . date('Y') . '-' . sprintf('%04d', random_int(1000, 9999));
+                $code = 'CLI-'.date('Y').'-'.sprintf('%04d', random_int(1000, 9999));
 
                 Customer::create([
                     'tenant_id' => $tenant->id,
@@ -167,7 +171,7 @@ class CrmCsvDataService
     public function importLeads(Tenant $tenant, UploadedFile|string $file, array $mappings, bool $skipDuplicates = true): array
     {
         $handle = $this->openFile($file);
-        if (!$handle) {
+        if (! $handle) {
             return ['error' => 'No se pudo abrir el archivo CSV.'];
         }
 
@@ -186,6 +190,7 @@ class CrmCsvDataService
                 if ($lineNum === 1) {
                     $data[0] = preg_replace('/^\xEF\xBB\xBF/', '', $data[0] ?? '');
                     $headers = array_map('trim', $data);
+
                     continue;
                 }
 
@@ -198,6 +203,7 @@ class CrmCsvDataService
                         'row' => $lineNum,
                         'reason' => 'El número de columnas no coincide.',
                     ];
+
                     continue;
                 }
 
@@ -209,17 +215,18 @@ class CrmCsvDataService
                 $email = $this->getMappedValue($row, $mappings, 'email');
                 $phone = $this->getMappedValue($row, $mappings, 'phone');
                 $title = $this->getMappedValue($row, $mappings, 'title') ?: "Oportunidad {$companyName}";
-                $estimatedValue = (float)($this->getMappedValue($row, $mappings, 'estimated_value') ?: 0);
+                $estimatedValue = (float) ($this->getMappedValue($row, $mappings, 'estimated_value') ?: 0);
 
                 if (empty($firstName) && empty($companyName)) {
                     $errors[] = [
                         'row' => $lineNum,
                         'reason' => 'Se requiere al menos un nombre o empresa para el prospecto.',
                     ];
+
                     continue;
                 }
 
-                if ($skipDuplicates && !empty($email)) {
+                if ($skipDuplicates && ! empty($email)) {
                     $exists = Lead::withoutGlobalScopes()
                         ->where('tenant_id', $tenant->id)
                         ->where('email', $email)
@@ -228,11 +235,12 @@ class CrmCsvDataService
 
                     if ($exists) {
                         $skipped++;
+
                         continue;
                     }
                 }
 
-                $leadCode = 'LEAD-' . date('Y') . '-' . sprintf('%04d', random_int(1000, 9999));
+                $leadCode = 'LEAD-'.date('Y').'-'.sprintf('%04d', random_int(1000, 9999));
 
                 Lead::create([
                     'tenant_id' => $tenant->id,
@@ -273,7 +281,7 @@ class CrmCsvDataService
      */
     public function exportCustomers(Tenant $tenant): StreamedResponse
     {
-        $filename = 'clientes-' . $tenant->slug . '-' . date('Y-m-d') . '.csv';
+        $filename = 'clientes-'.$tenant->slug.'-'.date('Y-m-d').'.csv';
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -286,7 +294,7 @@ class CrmCsvDataService
         return new StreamedResponse(function () use ($tenant) {
             $handle = fopen('php://output', 'w');
             // Escribir BOM UTF-8 para compatibilidad nativa con Excel
-            fputs($handle, "\xEF\xBB\xBF");
+            fwrite($handle, "\xEF\xBB\xBF");
 
             // Cabecera CSV
             fputcsv($handle, ['Codigo', 'Nombre', 'Nombre Comercial', 'NIT', 'Email', 'Telefono', 'Direccion', 'Departamento', 'Estado']);
@@ -295,7 +303,7 @@ class CrmCsvDataService
                 ->orderBy('created_at', 'desc')
                 ->chunk(200, function ($customers) use ($handle) {
                     foreach ($customers as $c) {
-                        fputcsv($handle, [
+                        fputcsv($handle, array_map([$this, 'safeCsvCell'], [
                             $c->code,
                             $c->name,
                             $c->commercial_name,
@@ -305,7 +313,7 @@ class CrmCsvDataService
                             $c->address,
                             $c->department,
                             $c->status,
-                        ]);
+                        ]));
                     }
                 });
 
@@ -318,7 +326,7 @@ class CrmCsvDataService
      */
     public function exportLeads(Tenant $tenant): StreamedResponse
     {
-        $filename = 'prospectos-' . $tenant->slug . '-' . date('Y-m-d') . '.csv';
+        $filename = 'prospectos-'.$tenant->slug.'-'.date('Y-m-d').'.csv';
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -327,7 +335,7 @@ class CrmCsvDataService
 
         return new StreamedResponse(function () use ($tenant) {
             $handle = fopen('php://output', 'w');
-            fputs($handle, "\xEF\xBB\xBF");
+            fwrite($handle, "\xEF\xBB\xBF");
 
             fputcsv($handle, ['Codigo', 'Titulo', 'Nombre', 'Apellido', 'Empresa', 'Email', 'Telefono', 'Origen', 'Estado', 'Valor Estimado']);
 
@@ -335,7 +343,7 @@ class CrmCsvDataService
                 ->orderBy('created_at', 'desc')
                 ->chunk(200, function ($leads) use ($handle) {
                     foreach ($leads as $l) {
-                        fputcsv($handle, [
+                        fputcsv($handle, array_map([$this, 'safeCsvCell'], [
                             $l->code,
                             $l->title,
                             $l->first_name,
@@ -346,7 +354,7 @@ class CrmCsvDataService
                             $l->source,
                             $l->status,
                             $l->estimated_value,
-                        ]);
+                        ]));
                     }
                 });
 
@@ -357,7 +365,19 @@ class CrmCsvDataService
     protected function openFile(UploadedFile|string $file)
     {
         $path = $file instanceof UploadedFile ? $file->getRealPath() : $file;
+
         return fopen($path, 'r');
+    }
+
+    /** Keep untrusted text literal when a spreadsheet opens the export. */
+    public function safeCsvCell(mixed $value): mixed
+    {
+        if (! is_string($value)) {
+            return $value;
+        }
+
+        return preg_match('/^[\x00-\x20]*[=+@-]/', $value) || preg_match('/^[\t\r\n]/', $value)
+            ? "'".$value : $value;
     }
 
     protected function detectDelimiter($handle): string
@@ -366,7 +386,7 @@ class CrmCsvDataService
         $firstLine = fgets($handle);
         fseek($handle, $pos);
 
-        if (!$firstLine) {
+        if (! $firstLine) {
             return ',';
         }
 
@@ -380,6 +400,7 @@ class CrmCsvDataService
         if ($tabs > $commas && $tabs > $semicolons) {
             return "\t";
         }
+
         return ',';
     }
 
@@ -387,12 +408,13 @@ class CrmCsvDataService
     {
         $mappedColumn = $mappings[$targetField] ?? null;
         if ($mappedColumn && isset($row[$mappedColumn])) {
-            return trim((string)$row[$mappedColumn]);
+            return trim((string) $row[$mappedColumn]);
         }
         // Búsqueda por coincidencia directa de cabecera si no está en el mapa explícito
         if (isset($row[$targetField])) {
-            return trim((string)$row[$targetField]);
+            return trim((string) $row[$targetField]);
         }
+
         return null;
     }
 }

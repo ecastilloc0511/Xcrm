@@ -3,7 +3,6 @@
 namespace App\Modules\Integrations\Services;
 
 use App\Modules\Integrations\Models\IntegrationProvider;
-use App\Modules\Integrations\Models\IntegrationWebhookLog;
 use App\Modules\Integrations\Models\TenantIntegration;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -53,8 +52,8 @@ class IntegrationService
         // Probar credenciales antes de guardar
         $testResult = $connector->testConnection($credentials);
 
-        if (!$testResult['success']) {
-            throw new HttpException(422, 'Error al validar las credenciales con el proveedor: ' . $testResult['message']);
+        if (! $testResult['success']) {
+            throw new HttpException(422, 'Error al validar las credenciales con el proveedor: '.$testResult['message']);
         }
 
         return DB::transaction(function () use ($tenantId, $provider, $credentials, $name, $userId, $testResult) {
@@ -114,23 +113,42 @@ class IntegrationService
     /**
      * Procesar webhooks entrantes de proveedores externos.
      */
-    public function processWebhook(string $providerCode, array $payload, ?string $signature = null): array
+    public function processWebhook(string $providerCode, string $rawBody, ?string $signature = null): array
     {
-        $log = IntegrationWebhookLog::create([
-            'provider_code' => $providerCode,
-            'event_type' => $payload['object'] ?? 'event',
-            'payload' => $payload,
-            'status' => 'received',
-        ]);
-
-        if ($this->integrationManager->hasConnector($providerCode)) {
-            $connector = $this->integrationManager->getConnector($providerCode);
-            $result = $connector->handleWebhook(null, $payload, $signature);
-            $log->update(['status' => 'processed']);
-            return $result;
+        // Other providers require their own signature protocol before enabling ingress.
+        abort_unless(in_array($providerCode, ['meta_whatsapp', 'meta_instagram', 'meta_messenger', 'n8n_webhooks'], true), 404);
+        abort_if(strlen($rawBody) > 262144, 413);
+        $secret = config('services.webhooks.'.($providerCode === 'n8n_webhooks' ? 'n8n_secret' : 'meta_app_secret'));
+        abort_unless(is_string($secret) && $secret !== '', 503, 'Webhook no configurado.');
+        $expected = 'sha256='.hash_hmac('sha256', $rawBody, $secret);
+        abort_unless(is_string($signature) && hash_equals($expected, $signature), 401, 'Firma inválida.');
+        // Only signed bytes are authoritative; query parameters are not signed.
+        try {
+            $payload = json_decode($rawBody, true, 64, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            abort(400, 'JSON inválido.');
         }
+        abort_unless(is_array($payload), 400, 'Se requiere un objeto JSON.');
 
-        return ['status' => 'acknowledged'];
+        return DB::transaction(function () use ($providerCode, $payload, $signature, $rawBody) {
+            $key = hash('sha256', $providerCode."\0".$rawBody);
+            // Unique index makes repeated deliveries harmless, including concurrent requests.
+            $inserted = DB::table('integration_webhook_logs')->insertOrIgnore([
+                'event_key' => $key,
+                'tenant_id' => null, // Never trust X-Tenant-ID on public ingress.
+                'provider_code' => $providerCode,
+                'event_type' => is_string($payload['object'] ?? null) ? substr($payload['object'], 0, 100) : 'event',
+                'payload' => json_encode(['body_sha256' => hash('sha256', $rawBody)]),
+                'status' => 'received',
+                'created_at' => now(), 'updated_at' => now(),
+            ]);
+            if (! $inserted) {
+                return ['status' => 'duplicate'];
+            }
+            $result = $this->integrationManager->getConnector($providerCode)->handleWebhook(null, $payload, $signature);
+            DB::table('integration_webhook_logs')->where('event_key', $key)->update(['status' => 'processed']);
+
+            return $result;
+        });
     }
 }
-

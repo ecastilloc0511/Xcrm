@@ -46,7 +46,7 @@ class WebWidgetTest extends TestCase
             'email' => 'widgets@empresa.com',
         ]);
 
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenant->id,
             'user_id' => $this->user->id,
             'branch_id' => $this->branch->id,
@@ -150,7 +150,7 @@ class WebWidgetTest extends TestCase
         ]);
 
         $response = $this->getJson("/api/v1/public/widget/{$widget->widget_key}/config");
-        $response->assertStatus(500);
+        $response->assertForbidden();
     }
 
     public function test_origin_domain_validation(): void
@@ -172,7 +172,7 @@ class WebWidgetTest extends TestCase
         $invalidResponse = $this->withHeaders([
             'Origin' => 'https://sitio-malicioso.com',
         ])->getJson("/api/v1/public/widget/{$widget->widget_key}/config");
-        $invalidResponse->assertStatus(500);
+        $invalidResponse->assertForbidden();
     }
 
     public function test_visitor_can_initiate_session_and_send_message(): void

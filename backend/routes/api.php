@@ -45,7 +45,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/branding/public/{identifier}', [TenantBrandingController::class, 'publicBranding']);
 
     // Webhook público para proveedores externos
-    Route::post('/integrations/webhooks/{provider}', [IntegrationController::class, 'webhook']);
+    Route::post('/integrations/webhooks/{provider}', [IntegrationController::class, 'webhook'])->middleware('throttle:60,1');
 
     // Rutas públicas de Web Widget Embebible (Rate-limited: 60 peticiones/minuto por IP)
     Route::prefix('public/widget')->middleware('throttle:60,1')->group(function () {

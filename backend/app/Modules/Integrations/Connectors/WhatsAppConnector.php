@@ -25,7 +25,7 @@ class WhatsAppConnector implements IntegrationConnectorInterface
         }
 
         // Si es un token de prueba en entorno local/test
-        if (str_starts_with($token, 'mock_') || app()->environment('testing')) {
+        if (app()->environment('testing') || (app()->environment('local') && str_starts_with($token, 'mock_'))) {
             return [
                 'success' => true,
                 'message' => 'Conexión con WhatsApp Cloud API validada exitosamente.',
@@ -44,6 +44,7 @@ class WhatsAppConnector implements IntegrationConnectorInterface
 
             if ($response->successful()) {
                 $data = $response->json();
+
                 return [
                     'success' => true,
                     'message' => 'Conexión verificada con los servidores de Meta.',
@@ -57,12 +58,12 @@ class WhatsAppConnector implements IntegrationConnectorInterface
 
             return [
                 'success' => false,
-                'message' => 'Meta rechazó las credenciales: ' . ($response->json('error.message') ?? 'Error de autenticación'),
+                'message' => 'Meta rechazó las credenciales: '.($response->json('error.message') ?? 'Error de autenticación'),
             ];
         } catch (\Throwable $e) {
             return [
                 'success' => false,
-                'message' => 'Error de conexión con Meta Graph API: ' . $e->getMessage(),
+                'message' => 'Error de conexión con Meta Graph API: '.$e->getMessage(),
             ];
         }
     }
@@ -75,4 +76,3 @@ class WhatsAppConnector implements IntegrationConnectorInterface
         ];
     }
 }
-

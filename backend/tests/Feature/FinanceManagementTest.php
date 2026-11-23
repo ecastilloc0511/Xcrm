@@ -54,7 +54,7 @@ class FinanceManagementTest extends TestCase
             'is_main' => true,
         ]);
         $this->userA = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantA->id,
             'user_id' => $this->userA->id,
             'role_id' => 1,
@@ -95,7 +95,7 @@ class FinanceManagementTest extends TestCase
             'currency' => 'GTQ',
         ]);
         $this->userB = User::factory()->create();
-        TenantUser::create([
+        $this->createAuthorizedMembership([
             'tenant_id' => $this->tenantB->id,
             'user_id' => $this->userB->id,
             'role_id' => 1,
