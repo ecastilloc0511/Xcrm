@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant.member' => EnsureTenantAccess::class,
             'module.active' => CheckModuleActive::class,
             'quota' => CheckTenantQuota::class,
+            'platform.superadmin' => \App\Core\Middleware\EnsurePlatformSuperadmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

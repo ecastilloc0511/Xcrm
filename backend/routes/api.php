@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Core\SubscriptionController;
 use App\Http\Controllers\Api\V1\Core\TenantController;
 use App\Modules\Crm\Controllers\ActivityController;
 use App\Modules\Crm\Controllers\CustomerController;
+use App\Modules\Crm\Controllers\CrmImportExportController;
 use App\Modules\Crm\Controllers\LeadController;
 use App\Modules\Crm\Controllers\OpportunityController;
 use App\Modules\Crm\Controllers\PipelineController;
@@ -31,6 +32,7 @@ use App\Core\Controllers\TenantBrandingController;
 use App\Core\Controllers\NotificationTemplateController;
 use App\Core\Controllers\WebWidgetController;
 use App\Core\Controllers\PublicWidgetController;
+use App\Http\Controllers\PublicDemoRequestController;
 use App\Core\Controllers\ExecutiveDashboardController;
 use App\Core\Controllers\AdminPackageModuleController;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +54,9 @@ Route::prefix('v1')->group(function () {
         Route::post('{widget_key}/message', [PublicWidgetController::class, 'message']);
     });
     Route::get('/widget.js', [PublicWidgetController::class, 'script']);
+
+    // Solicitud pública de Demostración Comercial (Landing page, Rate-limited: 5 peticiones cada 10 minutos)
+    Route::post('/public/demo-requests', [PublicDemoRequestController::class, 'store'])->middleware('throttle:5,10');
 
     // Rutas autenticadas globales
     Route::middleware('auth:sanctum')->group(function () {
@@ -80,8 +85,8 @@ Route::prefix('v1')->group(function () {
             Route::post('/modules/{code}/activate', [ModuleController::class, 'activate']);
             Route::post('/modules/{code}/deactivate', [ModuleController::class, 'deactivate']);
 
-            // Gestión Superadmin: Precios de Paquetes y Autorización de Módulos Adicionales
-            Route::prefix('admin')->group(function () {
+            // Gestión Superadmin: Precios de Paquetes y Autorización de Módulos Adicionales (Gated by platform.superadmin)
+            Route::prefix('admin')->middleware('platform.superadmin')->group(function () {
                 Route::get('/packages', [AdminPackageModuleController::class, 'getPackages']);
                 Route::put('/packages/{id}', [AdminPackageModuleController::class, 'updatePackagePrice']);
                 Route::get('/modules', [AdminPackageModuleController::class, 'getAddonModules']);
@@ -93,11 +98,17 @@ Route::prefix('v1')->group(function () {
 
             // Módulo CRM Core: Clientes y Contactos (Gated by CRM_CLIENTS)
             Route::middleware('module.active:CRM_CLIENTS')->group(function () {
+                Route::post('crm/customers/import/preview', [CrmImportExportController::class, 'preview']);
+                Route::post('crm/customers/import', [CrmImportExportController::class, 'importCustomers']);
+                Route::get('crm/customers/export', [CrmImportExportController::class, 'exportCustomers']);
                 Route::apiResource('crm/customers', CustomerController::class);
             });
 
             // Módulo CRM Core: Prospectos (Gated by CRM_LEADS)
             Route::middleware('module.active:CRM_LEADS')->group(function () {
+                Route::post('crm/leads/import/preview', [CrmImportExportController::class, 'preview']);
+                Route::post('crm/leads/import', [CrmImportExportController::class, 'importLeads']);
+                Route::get('crm/leads/export', [CrmImportExportController::class, 'exportLeads']);
                 Route::post('crm/leads/{lead}/convert', [LeadController::class, 'convert']);
                 Route::apiResource('crm/leads', LeadController::class);
             });

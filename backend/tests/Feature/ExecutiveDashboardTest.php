@@ -53,6 +53,7 @@ class ExecutiveDashboardTest extends TestCase
         $this->user = User::factory()->create([
             'name' => 'Super Administrador',
             'email' => 'superadmin@nova.gt',
+            'is_superadmin' => true,
         ]);
 
         TenantUser::create([

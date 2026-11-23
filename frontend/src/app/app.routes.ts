@@ -29,6 +29,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
+  { path: 'landing', loadComponent: () => import('./features/landing/landing.component').then(m => m.LandingComponent) },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   {
     path: '',

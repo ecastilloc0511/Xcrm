@@ -1,13 +1,13 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
   template: `
     <div class="min-h-screen bg-white flex flex-col lg:flex-row">
       <!-- Left Column: Enterprise Brand Value Panel -->
@@ -174,6 +174,11 @@ import { AuthService } from '../../../core/services/auth.service';
                 <span class="text-slate-300">/</span>
                 <span>Password123!</span>
               </div>
+            </div>
+            <div class="mt-4 text-center">
+              <a routerLink="/landing" class="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                ← Conoce XPERTS CRM o solicita una demostración
+              </a>
             </div>
           </div>
         </div>

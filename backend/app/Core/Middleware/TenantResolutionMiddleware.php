@@ -31,12 +31,12 @@ class TenantResolutionMiddleware
             TenantContext::setTenant($tenant);
         }
 
-        $response = $next($request);
-
-        // Clear context at the end of lifecycle
-        TenantContext::clear();
-
-        return $response;
+        try {
+            return $next($request);
+        } finally {
+            // Limpieza estricta del contexto al finalizar el ciclo de vida, incluso ante excepciones
+            TenantContext::clear();
+        }
     }
 
     protected function resolveTenant(Request $request): ?Tenant
