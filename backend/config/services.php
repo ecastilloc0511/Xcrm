@@ -4,6 +4,7 @@ return [
     'webhooks' => [
         'meta_app_secret' => env('META_APP_SECRET'),
         'n8n_secret' => env('N8N_WEBHOOK_SECRET'),
+        'telegram_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
     ],
 
     /*

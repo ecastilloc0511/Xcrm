@@ -80,7 +80,9 @@ class IntegrationController extends Controller
     {
         abort_if(strlen($request->getContent()) > 262144, 413);
         abort_unless($request->isJson(), 415);
-        $signature = $request->header('X-Hub-Signature-256') ?? $request->header('X-Signature');
+        $signature = $request->header('X-Telegram-Bot-Api-Secret-Token')
+            ?? $request->header('X-Hub-Signature-256')
+            ?? $request->header('X-Signature');
         $result = $this->integrationService->processWebhook($provider, $request->getContent(), $signature);
 
         return response()->json([

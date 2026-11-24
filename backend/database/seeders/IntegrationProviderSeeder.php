@@ -22,6 +22,17 @@ class IntegrationProviderSeeder extends Seeder
                 'status' => 'active',
             ],
             [
+                'code' => 'telegram_bot',
+                'name' => 'Telegram Bot API',
+                'category' => 'messaging',
+                'description' => 'Canal oficial de Telegram para atención al cliente, captura de prospectos y alertas instantáneas a asesores de ventas.',
+                'icon' => 'telegram',
+                'auth_type' => 'api_key',
+                'required_permissions' => ['telegram_bot_messaging'],
+                'supported_capabilities' => ['send_messages', 'receive_messages', 'send_documents', 'webhooks'],
+                'status' => 'active',
+            ],
+            [
                 'code' => 'meta_instagram',
                 'name' => 'Instagram Professional Messaging',
                 'category' => 'messaging',

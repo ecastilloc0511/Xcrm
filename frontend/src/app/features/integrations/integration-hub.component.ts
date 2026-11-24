@@ -119,6 +119,7 @@ import {
                       class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm shadow-xs border"
                       [ngClass]="{
                         'bg-emerald-50 text-emerald-800 border-emerald-300': provider.code === 'meta_whatsapp',
+                        'bg-cyan-50 text-cyan-800 border-cyan-300': provider.code === 'telegram_bot',
                         'bg-pink-50 text-pink-800 border-pink-300': provider.code === 'meta_instagram',
                         'bg-blue-50 text-blue-800 border-blue-300': provider.code === 'meta_messenger',
                         'bg-sky-50 text-sky-800 border-sky-300': provider.code === 'google_calendar',
@@ -128,6 +129,7 @@ import {
                       }"
                     >
                       @if (provider.code === 'meta_whatsapp') { WA }
+                      @else if (provider.code === 'telegram_bot') { TG }
                       @else if (provider.code === 'meta_instagram') { IG }
                       @else if (provider.code === 'meta_messenger') { MS }
                       @else if (provider.code === 'google_calendar') { GC }
@@ -261,6 +263,26 @@ import {
                       placeholder="5544332211"
                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
                     />
+                  </div>
+                </div>
+              }
+
+              @if (activeProvider?.code === 'telegram_bot') {
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Telegram Bot Token (obtenido en &#64;BotFather)</label>
+                  <input
+                    type="password"
+                    [(ngModel)]="connectForm.credentials['bot_token']"
+                    placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ"
+                    class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
+                  />
+                  <div class="mt-1.5 p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-[11px] text-sky-900 leading-relaxed">
+                    <strong>Pasos para conectar:</strong>
+                    <ol class="list-decimal ml-4 mt-1 space-y-0.5">
+                      <li>Abre Telegram y busca el bot oficial <strong>&#64;BotFather</strong>.</li>
+                      <li>Envía el comando <code>/newbot</code> y sigue los pasos para asignarle un nombre.</li>
+                      <li>Copia el <strong>HTTP API Token</strong> generado y pégalo aquí arriba.</li>
+                    </ol>
                   </div>
                 </div>
               }

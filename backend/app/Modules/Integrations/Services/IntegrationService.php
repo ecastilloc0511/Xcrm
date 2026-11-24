@@ -116,12 +116,20 @@ class IntegrationService
     public function processWebhook(string $providerCode, string $rawBody, ?string $signature = null): array
     {
         // Other providers require their own signature protocol before enabling ingress.
-        abort_unless(in_array($providerCode, ['meta_whatsapp', 'meta_instagram', 'meta_messenger', 'n8n_webhooks'], true), 404);
+        abort_unless(in_array($providerCode, ['meta_whatsapp', 'meta_instagram', 'meta_messenger', 'n8n_webhooks', 'telegram_bot'], true), 404);
         abort_if(strlen($rawBody) > 262144, 413);
-        $secret = config('services.webhooks.'.($providerCode === 'n8n_webhooks' ? 'n8n_secret' : 'meta_app_secret'));
-        abort_unless(is_string($secret) && $secret !== '', 503, 'Webhook no configurado.');
-        $expected = 'sha256='.hash_hmac('sha256', $rawBody, $secret);
-        abort_unless(is_string($signature) && hash_equals($expected, $signature), 401, 'Firma inválida.');
+
+        if ($providerCode === 'telegram_bot') {
+            $secret = config('services.webhooks.telegram_secret');
+            abort_unless(is_string($secret) && $secret !== '', 503, 'Webhook no configurado.');
+            abort_unless(is_string($signature) && hash_equals($secret, $signature), 401, 'Firma inválida.');
+        } else {
+            $secret = config('services.webhooks.'.($providerCode === 'n8n_webhooks' ? 'n8n_secret' : 'meta_app_secret'));
+            abort_unless(is_string($secret) && $secret !== '', 503, 'Webhook no configurado.');
+            $expected = 'sha256='.hash_hmac('sha256', $rawBody, $secret);
+            abort_unless(is_string($signature) && hash_equals($expected, $signature), 401, 'Firma inválida.');
+        }
+
         // Only signed bytes are authoritative; query parameters are not signed.
         try {
             $payload = json_decode($rawBody, true, 64, JSON_THROW_ON_ERROR);
@@ -137,7 +145,7 @@ class IntegrationService
                 'event_key' => $key,
                 'tenant_id' => null, // Never trust X-Tenant-ID on public ingress.
                 'provider_code' => $providerCode,
-                'event_type' => is_string($payload['object'] ?? null) ? substr($payload['object'], 0, 100) : 'event',
+                'event_type' => is_string($payload['object'] ?? null) ? substr($payload['object'], 0, 100) : (isset($payload['update_id']) ? 'telegram_update' : 'event'),
                 'payload' => json_encode(['body_sha256' => hash('sha256', $rawBody)]),
                 'status' => 'received',
                 'created_at' => now(), 'updated_at' => now(),

@@ -5,6 +5,7 @@ namespace App\Modules\Integrations\Services;
 use App\Modules\Integrations\Connectors\GenericWebhookConnector;
 use App\Modules\Integrations\Connectors\GoogleCalendarConnector;
 use App\Modules\Integrations\Connectors\ResendConnector;
+use App\Modules\Integrations\Connectors\TelegramConnector;
 use App\Modules\Integrations\Connectors\WhatsAppConnector;
 use App\Modules\Integrations\Contracts\IntegrationConnectorInterface;
 use InvalidArgumentException;
@@ -19,6 +20,7 @@ class IntegrationManager
     public function __construct()
     {
         $this->registerConnector(new WhatsAppConnector());
+        $this->registerConnector(new TelegramConnector());
         $this->registerConnector(new GoogleCalendarConnector());
         $this->registerConnector(new ResendConnector());
         $this->registerConnector(new GenericWebhookConnector('n8n_webhooks'));
